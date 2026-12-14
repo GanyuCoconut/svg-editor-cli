@@ -1,0 +1,12 @@
+{
+  "name": "@svgframe/plugin-tree-modified-star",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "contributes": {
+    "shapes": [],
+    "commands": [],
+    "decorators": ["modified-star"],
+    "attributes": []
+  }
+}

@@ -1,13 +1,14 @@
 {
   "name": "svg-editor-cli",
   "version": "0.1.0",
-  "description": "Lab1 Phase 1 — SVG editor CLI",
+  "description": "Lab1 Phase 1/2 — SVG editor CLI with plugin extension points",
   "private": true,
   "type": "commonjs",
   "scripts": {
     "build": "tsc",
     "cli": "ts-node src/cli/Repl.ts",
-    "start": "node dist/cli/Repl.js"
+    "start": "node dist/cli/Repl.js",
+    "metrics": "powershell -File scripts/metrics.ps1"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

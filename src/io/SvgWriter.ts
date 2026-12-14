@@ -26,14 +26,16 @@ export class SvgWriter {
   private renderShape(shape: Shape, indent: number): string {
     const pad = " ".repeat(indent);
     if (shape instanceof Group) {
+      const kind = shape.getDataKind();
+      const kindAttr = kind ? ` data-kind="${this.esc(kind)}"` : "";
       const kids = shape
         .getChildren()
         .map((c) => this.renderShape(c, indent + 2))
         .join("\n");
       if (kids) {
-        return `${pad}<g id="${this.esc(shape.id)}">\n${kids}\n${pad}</g>`;
+        return `${pad}<g id="${this.esc(shape.id)}"${kindAttr}>\n${kids}\n${pad}</g>`;
       }
-      return `${pad}<g id="${this.esc(shape.id)}"/>`;
+      return `${pad}<g id="${this.esc(shape.id)}"${kindAttr}/>`;
     }
     if (shape instanceof Rect) {
       return `${pad}<rect${this.attrs(shape)}/>`;

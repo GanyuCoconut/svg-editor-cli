@@ -20,7 +20,7 @@ export class ReadCommand implements ICommand {
     } catch {
       throw new Error(`cannot read file: ${this.file}`);
     }
-    const result = new SvgReader().read(xml);
+    const result = new SvgReader(this.ctx.extensions).read(xml);
     result.document.setFilePath(this.file);
     this.ctx.document = result.document;
     this.ctx.history.lockAfterIo();

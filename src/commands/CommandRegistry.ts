@@ -19,13 +19,11 @@ import { ShowPrinter } from "../view/ShowPrinter";
 import { TreePrinter } from "../view/TreePrinter";
 
 /**
- * Command name → implementation dispatch (one of two allowed name switches).
- * Marked for future plugin refactor in architecture doc.
+ * Dispatch: plugin CommandContribution first, then Phase 1 built-in commands.
  */
 export class CommandRegistry {
   constructor(private readonly ctx: EditorContext) {}
 
-  /** Parse a line and run it. Returns output string (may be multi-line). */
   dispatch(line: string): string {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) {
@@ -41,16 +39,31 @@ export class CommandRegistry {
       return this.ctx.history.redo();
     }
     if (cmd === "help") {
-      return new HelpPrinter().print();
+      return new HelpPrinter(this.ctx.extensions.listCommands()).print();
     }
     if (cmd === "tree") {
       const doc = this.ctx.requireDocument();
-      return new TreePrinter().print(doc, tokens[1]);
+      return new TreePrinter(this.ctx.extensions).print(doc, tokens[1]);
     }
     if (cmd === "show") {
       if (!tokens[1]) throw new Error("usage: show <id>");
       const doc = this.ctx.requireDocument();
       return new ShowPrinter().print(doc, tokens[1]);
+    }
+
+    const pluginCmd = this.ctx.extensions.getCommand(cmd);
+    if (pluginCmd) {
+      if (pluginCmd.requiresDocument) {
+        this.ctx.requireDocument();
+      }
+      const command = pluginCmd.build(this.ctx, tokens.slice(1));
+      const msg = command.execute();
+      if (command.clearsHistory) {
+        this.ctx.history.lockAfterIo();
+      } else if (command.isEdit) {
+        this.ctx.history.pushExecuted(command);
+      }
+      return msg;
     }
 
     const command = this.build(cmd, tokens.slice(1));
@@ -101,7 +114,12 @@ export class CommandRegistry {
       }
       case "set": {
         if (args.length < 3) throw new Error("usage: set <id> <attr> <value>");
-        return new SetCommand(this.ctx, args[0], args[1], args.slice(2).join(" "));
+        return new SetCommand(
+          this.ctx,
+          args[0],
+          args[1],
+          args.slice(2).join(" ")
+        );
       }
       case "group": {
         if (args.length < 2) throw new Error("usage: group <newGid> <id1>…");
@@ -131,18 +149,29 @@ export class CommandRegistry {
   private buildCreate(args: string[]): CreateCommand {
     const { args: body, containerId } = extractInClause(args);
     if (body.length < 2) {
-      throw new Error("usage: create <type> <id> [params…] [in <containerId>]");
+      throw new Error(
+        "usage: create <type> <id> [params…] [in <containerId>]"
+      );
     }
     const type = body[0];
     const id = body[1];
     const rest = body.slice(2);
 
     if (type === "g") {
-      return new CreateCommand(this.ctx, type, id, [], undefined, undefined, containerId);
+      return new CreateCommand(
+        this.ctx,
+        type,
+        id,
+        [],
+        undefined,
+        undefined,
+        containerId
+      );
     }
     if (type === "text") {
-      // create text <id> <x> <y> "content"
-      if (rest.length < 3) throw new Error("usage: create text <id> <x> <y> \"content\"");
+      if (rest.length < 3) {
+        throw new Error('usage: create text <id> <x> <y> "content"');
+      }
       return new CreateCommand(
         this.ctx,
         type,
@@ -154,15 +183,27 @@ export class CommandRegistry {
       );
     }
 
+    // Numbers first, then non-numeric tokens (color / title / plugin extras).
     const nums: number[] = [];
-    let color: string | undefined;
+    const extras: string[] = [];
     for (const t of rest) {
       if (t !== "" && !Number.isNaN(Number(t)) && /^-?\d+(\.\d+)?$/.test(t)) {
         nums.push(Number(t));
       } else {
-        color = t;
+        extras.push(t);
       }
     }
-    return new CreateCommand(this.ctx, type, id, nums, color, undefined, containerId);
+    const color = extras[0];
+    const text = extras.length > 0 ? extras[extras.length - 1] : undefined;
+    return new CreateCommand(
+      this.ctx,
+      type,
+      id,
+      nums,
+      color,
+      text,
+      containerId,
+      extras
+    );
   }
 }

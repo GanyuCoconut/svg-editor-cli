@@ -45,4 +45,17 @@ export abstract class Shape {
   getChildren(): Shape[] {
     return [];
   }
+
+  /**
+   * Composite plugin shapes (e.g. box) return true so ungroup is rejected:
+   * error: cannot ungroup composite shape: <id>
+   */
+  isCompositeShape(): boolean {
+    return false;
+  }
+
+  /** Optional data-kind written to SVG (e.g. "box"). */
+  getDataKind(): string | undefined {
+    return undefined;
+  }
 }

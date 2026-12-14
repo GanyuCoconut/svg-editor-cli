@@ -16,7 +16,8 @@ export class CreateCommand implements ICommand {
     private readonly nums: number[],
     private readonly color: string | undefined,
     private readonly text: string | undefined,
-    private readonly containerId: string | undefined
+    private readonly containerId: string | undefined,
+    private readonly extras: string[] = []
   ) {}
 
   execute(): string {
@@ -29,6 +30,7 @@ export class CreateCommand implements ICommand {
       nums: this.nums,
       color: this.color,
       text: this.text,
+      extras: this.extras,
     });
     if (this.containerId !== undefined) {
       if (!doc.hasId(this.containerId)) {
@@ -39,9 +41,26 @@ export class CreateCommand implements ICommand {
         throw new Error(`not a container: ${this.containerId}`);
       }
     }
-    doc.register(shape);
+    // registerTree covers composite providers that create children (e.g. box).
+    // Pre-check entire subtree ids so composite plugins (box) never leave a partial register.
+    const ids: string[] = [];
+    const collect = (s: import("../model/Shape").Shape): void => {
+      ids.push(s.id);
+      if (s.isContainer()) s.getChildren().forEach(collect);
+    };
+    collect(shape);
+    for (const id of ids) {
+      if (doc.hasId(id)) {
+        throw new Error(`id already exists: ${id}`);
+      }
+    }
+    doc.registerTree(shape);
     doc.addToContainer(shape, this.containerId);
     this.created = shape;
+    const provider = this.ctx.extensions.getShape(this.type);
+    if (provider?.formatCreated) {
+      return provider.formatCreated(shape, this.containerId);
+    }
     if (this.containerId) {
       return `${shape.typeName}#${shape.id} created in g#${this.containerId}`;
     }

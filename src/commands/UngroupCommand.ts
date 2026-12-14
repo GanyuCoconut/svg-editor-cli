@@ -27,6 +27,9 @@ export class UngroupCommand implements ICommand {
     if (!shape.isContainer()) {
       throw new Error(`not a container: ${this.gid}`);
     }
+    if (shape.isCompositeShape()) {
+      throw new Error(`cannot ungroup composite shape: ${this.gid}`);
+    }
     const group = shape as Group;
     const parent = group.getParent() as Group | null;
     if (!parent) {

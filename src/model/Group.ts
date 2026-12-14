@@ -2,13 +2,33 @@ import { AttrMap, Shape } from "./Shape";
 
 export class Group extends Shape {
   private children: Shape[] = [];
+  private dataKind: string | undefined;
+  private composite = false;
 
-  constructor(id: string) {
+  constructor(id: string, options?: { dataKind?: string; composite?: boolean }) {
     super(id);
+    this.dataKind = options?.dataKind;
+    this.composite = options?.composite ?? false;
   }
 
   get typeName(): string {
     return "g";
+  }
+
+  override isCompositeShape(): boolean {
+    return this.composite;
+  }
+
+  override getDataKind(): string | undefined {
+    return this.dataKind;
+  }
+
+  setDataKind(kind: string | undefined): void {
+    this.dataKind = kind;
+  }
+
+  setComposite(composite: boolean): void {
+    this.composite = composite;
   }
 
   override isContainer(): boolean {
@@ -94,7 +114,10 @@ export class Group extends Shape {
   }
 
   clone(): Group {
-    const g = new Group(this.id);
+    const g = new Group(this.id, {
+      dataKind: this.dataKind,
+      composite: this.composite,
+    });
     for (const child of this.children) {
       g.addChild(child.clone());
     }

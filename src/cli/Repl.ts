@@ -1,10 +1,17 @@
 import * as readline from "readline";
-import { CommandRegistry } from "../commands/CommandRegistry";
-import { EditorContext } from "../commands/EditorContext";
+import { createApp } from "../host/createApp";
+
+function parseArgs(argv: string[]): { configPath?: string } {
+  const idx = argv.indexOf("--config");
+  if (idx >= 0 && argv[idx + 1]) {
+    return { configPath: argv[idx + 1] };
+  }
+  return {};
+}
 
 function main(): void {
-  const ctx = new EditorContext();
-  const registry = new CommandRegistry(ctx);
+  const { configPath } = parseArgs(process.argv.slice(2));
+  const { commands } = createApp({ configPath });
 
   console.log("svg-editor 0.1 — type 'help' for commands");
   console.log("");
@@ -18,7 +25,7 @@ function main(): void {
   rl.prompt();
   rl.on("line", (line) => {
     try {
-      const out = registry.dispatch(line);
+      const out = commands.dispatch(line);
       if (out) console.log(out);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);

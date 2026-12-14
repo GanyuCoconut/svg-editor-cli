@@ -1,6 +1,10 @@
+import { CommandContribution } from "../plugin/types";
+
 export class HelpPrinter {
+  constructor(private readonly extraCommands: CommandContribution[] = []) {}
+
   print(): string {
-    return [
+    const lines = [
       "Commands:",
       "  init [w] [h]                         create empty canvas (default 800x600)",
       "  read <file.svg>                      load SVG as current document",
@@ -19,6 +23,10 @@ export class HelpPrinter {
       "  show <id>                            attribute details",
       "  undo / redo                          undo / redo last edit",
       "  help                                 this help",
-    ].join("\n");
+    ];
+    for (const c of this.extraCommands) {
+      lines.push(`  ${c.helpLine}`);
+    }
+    return lines.join("\n");
   }
 }

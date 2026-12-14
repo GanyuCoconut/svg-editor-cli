@@ -1,12 +1,8 @@
 import { XMLParser } from "fast-xml-parser";
-import { Circle } from "../model/Circle";
 import { Document } from "../model/Document";
-import { Ellipse } from "../model/Ellipse";
 import { Group } from "../model/Group";
-import { Line } from "../model/Line";
-import { Rect } from "../model/Rect";
 import { Shape } from "../model/Shape";
-import { TextShape } from "../model/TextShape";
+import { ExtensionRegistry } from "../plugin/ExtensionRegistry";
 
 export interface ReadResult {
   document: Document;
@@ -16,6 +12,8 @@ export interface ReadResult {
 export class SvgReader {
   private warnings: string[] = [];
   private doc!: Document;
+
+  constructor(private readonly extensions?: ExtensionRegistry) {}
 
   read(xml: string): ReadResult {
     this.warnings = [];
@@ -65,82 +63,38 @@ export class SvgReader {
       this.warnings.push(`warning: assigned id ${id} to unnamed <${tag}>`);
     }
 
-    switch (tag) {
-      case "rect":
-        return new Rect(
-          id,
-          num(attrs.x),
-          num(attrs.y),
-          num(attrs.width),
-          num(attrs.height),
-          attrs.fill,
-          attrs.stroke,
-          optNum(attrs["stroke-width"])
-        );
-      case "circle":
-        return new Circle(
-          id,
-          num(attrs.cx),
-          num(attrs.cy),
-          num(attrs.r),
-          attrs.fill,
-          attrs.stroke,
-          optNum(attrs["stroke-width"])
-        );
-      case "ellipse":
-        return new Ellipse(
-          id,
-          num(attrs.cx),
-          num(attrs.cy),
-          num(attrs.rx),
-          num(attrs.ry),
-          attrs.fill,
-          attrs.stroke,
-          optNum(attrs["stroke-width"])
-        );
-      case "line":
-        return new Line(
-          id,
-          num(attrs.x1),
-          num(attrs.y1),
-          num(attrs.x2),
-          num(attrs.y2),
-          attrs.stroke,
-          optNum(attrs["stroke-width"])
-        );
-      case "text": {
-        const textNode = children.find((c) =>
-          Object.prototype.hasOwnProperty.call(c, "#text")
-        );
-        const content = textNode ? String(textNode["#text"] ?? "") : "";
-        return new TextShape(
-          id,
-          num(attrs.x),
-          num(attrs.y),
-          content,
-          attrs.fill,
-          attrs.stroke,
-          optNum(attrs["stroke-width"])
-        );
+    const childShapes: Shape[] = [];
+    let textContent = "";
+    for (const child of children) {
+      if (Object.prototype.hasOwnProperty.call(child, "#text")) {
+        textContent += String(child["#text"] ?? "");
+        continue;
       }
-      case "g": {
-        const g = new Group(id);
-        for (const child of children) {
-          const s = this.parseOrderedNode(child);
-          if (s) g.addChild(s);
-        }
-        return g;
-      }
-      default:
-        return null;
+      const s = this.parseOrderedNode(child);
+      if (s) childShapes.push(s);
     }
+
+    if (this.extensions) {
+      // Prefer providers that match data-kind / tag via fromSvg.
+      // Probe non-"g" providers first so box can claim <g data-kind="box">.
+      const providers = this.extensions.listShapeProviders();
+      const ordered = [
+        ...providers.filter((p) => p.typeName !== "g"),
+        ...providers.filter((p) => p.typeName === "g"),
+      ];
+      for (const p of ordered) {
+        if (!p.fromSvg) continue;
+        const shaped = p.fromSvg(tag, id, attrs, childShapes, textContent);
+        if (shaped) return shaped;
+      }
+    }
+
+    // Fallback without registry (should not happen in normal createApp path)
+    if (tag === "g") {
+      const g = new Group(id);
+      for (const c of childShapes) g.addChild(c);
+      return g;
+    }
+    return null;
   }
-}
-
-function num(v: string | undefined): number {
-  return Number(v ?? 0);
-}
-
-function optNum(v: string | undefined): number | undefined {
-  return v === undefined ? undefined : Number(v);
 }
