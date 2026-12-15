@@ -18,7 +18,9 @@
     "test:verification": "node --test tests/verification.test.cjs",
     "test:shape-box": "ts-node --project tsconfig.tests.json tests/shape-box.test.ts",
     "test:integration:box": "npm run build && node --test tests/box-integration.test.cjs",
-    "verify:box": "npm run verify:framework && npm run test:shape-box && npm run test:integration:box"
+    "verify:box": "npm run verify:framework && npm run test:shape-box && npm run test:integration:box",
+    "test:integration:box-star": "npm run build && node --test tests/box-star-integration.test.cjs",
+    "verify:box-star": "npm run verify:box && npm run test:part5 && npm run test:integration:box-star"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

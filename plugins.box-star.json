@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    {
+      "module": "./src/plugins/shape-box",
+      "enabled": true
+    },
+    {
+      "module": "./src/plugins/tree-modified-star",
+      "enabled": true
+    }
+  ]
+}
