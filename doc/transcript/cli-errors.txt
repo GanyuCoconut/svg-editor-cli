@@ -1,0 +1,25 @@
+tree
+init
+save
+create g root1
+create g child in root1
+create rect r 1 2 3 4
+move r 10 0
+undo
+create rect r 0 0 1 1
+redo
+show r
+set r nonsense 1
+create circle c 1 2 3 in r
+addto child root1
+create box b 0 0 2 2
+stats
+dir
+read missing.svg
+read invalid.svg
+read duplicate.svg
+save missing/out.svg
+undo
+show r
+redo
+tree

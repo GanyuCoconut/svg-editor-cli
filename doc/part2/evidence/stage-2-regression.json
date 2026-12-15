@@ -1,0 +1,73 @@
+{
+  "baseline": "3022ed3dafbfd416a84e47ddff42804790a8f248",
+  "modes": [
+    "final",
+    "default",
+    "disabled"
+  ],
+  "cases": [
+    {
+      "name": "cli-1",
+      "commands": 19,
+      "expectedErrors": 2,
+      "knownIssue": false,
+      "identical": true,
+      "exitCode": 0,
+      "sha256": {
+        "stdout": "65502214b0a4ea876fd1b25e7513517309bfbbf1c1135dc632cd23ef0786f023",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "demo.svg": "7ce8f300aae3599973f3650febaabdc48901160c9b1d5734522c45dfab7868be"
+      }
+    },
+    {
+      "name": "cli-flowchart-a",
+      "commands": 14,
+      "expectedErrors": 0,
+      "knownIssue": false,
+      "identical": true,
+      "exitCode": 0,
+      "sha256": {
+        "stdout": "56f7822af19fc55eac4f8a4b35c78e2208f966d85c1a194fce1ba17eb5c8d5b1",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "flowchart.svg": "8bc34757cc066d93b5a897df84e077134cf0db7e47b113b90e6b15ecf10c4cd8"
+      }
+    },
+    {
+      "name": "cli-shapes",
+      "commands": 42,
+      "expectedErrors": 2,
+      "knownIssue": false,
+      "identical": true,
+      "exitCode": 0,
+      "sha256": {
+        "stdout": "bbe13e8c09839f33168ea2af286bfc261741c65edcb172c8b5a2bfc582c572b1",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shapes.svg": "107f2d2aa5a730ab314ddb738e94a74a0be12d5735e44a096bb4bb0c03be38f8"
+      }
+    },
+    {
+      "name": "cli-errors",
+      "commands": 25,
+      "expectedErrors": 13,
+      "knownIssue": false,
+      "identical": true,
+      "exitCode": 0,
+      "sha256": {
+        "stdout": "bdafd93d38bd19d44c2ae892bfac5792bcd17dfc3d618297d63b5c11f26f6a32",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "cli-group-undo",
+      "commands": 8,
+      "expectedErrors": 2,
+      "knownIssue": true,
+      "identical": true,
+      "exitCode": 0,
+      "sha256": {
+        "stdout": "f4bd36d73235e125705430f2417a5e1a2dabbf26de96eb18709451f025fdee67",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

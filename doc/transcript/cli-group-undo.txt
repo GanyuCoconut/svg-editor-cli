@@ -1,0 +1,8 @@
+init
+create rect a 1 2 3 4
+create circle b 1 2 3
+group pair a b
+undo
+show a
+redo
+tree
