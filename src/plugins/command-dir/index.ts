@@ -1,11 +1,26 @@
 import { SvgPlugin } from "../../plugin/types";
+import { DirCommand } from "./DirCommand";
+import { DirectoryListingPort } from "./DirectoryListingPort";
+import { NodeFsDirectoryAdapter } from "./NodeFsDirectoryAdapter";
 
-/** STUB — Part 3 fills in. */
-const plugin: SvgPlugin = {
-  name: "@svgframe/plugin-command-dir",
-  activate() {
-    throw new Error("plugin-command-dir not implemented (see handoffs/03-command-stats-dir.md)");
-  },
-};
+/** Both assembly paths use this plugin; tests can supply a filesystem substitute. */
+export function createDirPlugin(directory: DirectoryListingPort): SvgPlugin {
+  return {
+    name: "@svgframe/plugin-command-dir",
+    activate(ctx) {
+      ctx.registerCommand({
+        name: "dir",
+        helpLine: "dir                                   list current directory",
+        isEdit: false,
+        clearsHistory: false,
+        requiresDocument: false,
+        build(_editor, args) {
+          if (args.length) throw new Error("usage: dir");
+          return new DirCommand(directory);
+        },
+      });
+    },
+  };
+}
 
-export default plugin;
+export default createDirPlugin(new NodeFsDirectoryAdapter());
