@@ -59,7 +59,7 @@ A 在 [assembleCodePlugins.ts](../../src/host/assembleCodePlugins.ts) 选择插�
 
 - `plugins` 为有序数组。每项需要非空字符串 `module`。相对路径以配置文件目录为基准，包名交给 Node 解析。可选的 `enabled` 为布尔值，省略时启用，设为 `false` 时跳过模块解析及执行。
 - 可选的 `options` 为对象。提供它且插件实现 `configure(options)` 时，两种方式均在激活前调用该方法。星号没有可配置参数。
-- 两条路径均通过 `activateConfiguredPlugin` 调用内核 `activatePlugin`。本次演示的代码装配显式传入清单，配置装配从解析后的入口文件向上找最近的包清单。清单的 `shapes`、`commands`、`decorators`、`attributes` 分别声明注册名，未列出的类别视为空列表。
+- 两条路径均通过 `activateConfiguredPlugin` 调用内核 `activatePlugin`。本次演示的代码装配显式传入清单，配置装配从解析后的入口文件所在目录开始，沿用原加载器最多向上检查六层目录的规则，读取最近的包清单。清单的 `shapes`、`commands`、`decorators`、`attributes` 分别声明注册名，未列出的类别视为空列表。
 - [配置加载器](../../src/host/ConfigPluginLoader.ts) 在执行第一个模块前检查整份配置。语法或结构错误时输出 `error: invalid plugin config`，保留默认能力。仅顶层模块解析失败报找不到插件。模块自身求值失败或内部依赖缺失归为加载失败。缺少默认导出、声明与注册不符、激活抛错和同类重名均报告具体错误。失败插件的暂存注册全部撤销，保留此前成功插件，并继续加载下一项。
 
 表中命令通过 ts-node 运行 TypeScript 插件。使用 `npm run build` 后，代码方式也可以运行 `node dist/cli/Repl.js --code star`。若用纯 Node 加载编译后的配置插件，须把每个包的清单放到对应的 `dist/plugins/<目录>/` 下，将其 `main` 改为 `index.js`，并让配置的 `module` 指向该目录。当前 `tsc` 构建不会自动复制这些清单。
@@ -72,10 +72,12 @@ A 在 [assembleCodePlugins.ts](../../src/host/assembleCodePlugins.ts) 选择插�
 |---|---|---|
 | [cli-1.txt](../transcript/cli-1.txt) | Phase 1 §6，关闭全部可选插件，比较 final、A、B | [1,260 字节输出](expected/cli-1.json)及 demo.svg 一致 |
 | [cli-star.txt](../transcript/cli-star.txt) | 保存、编辑、撤销、重做、子树、再次保存 | [1,250 字节输出](expected/cli-star.json)及 card.svg 一致 |
-| [cli-box.txt](../transcript/cli-box.txt) | Phase 1 §6.1 版本 B，检查 `(box) *`、填充色、撤销后的标题与 SVG 标识 | 待真实插件联测 |
+| [cli-box.txt](../transcript/cli-box.txt) | Phase 1 §6.1 版本 B，检查 `(box) *`、填充色、撤销后的标题与 SVG 标识 | 与 Part 4 单独联测通过，四插件组合待验 |
 | [cli-plugins.txt](../transcript/cli-plugins.txt) | 初始化前后列目录、空文档与编辑后计数、撤销后的计数 | 待真实插件联测 |
 
 基于 `master` 的 `dff4b10`，三个同组插件的 `activate` 仍抛出未实现错误。[星号测试](../../tests/part5-star.test.cjs) 用只追加 `(box)` 的测试替身独立验证顺序。[加载器测试](../../tests/part5-loader.test.cjs) 另行核对两种方式选择的真实模块、顺序、清单和选项，并测试四类失败、重复注册、回滚及后续加载。
+
+另在临时目录与 [Part 4 的 PR #1](https://github.com/GanyuCoconut/svg-editor-cli/pull/1)（`79c1734`）做了独立联测。两条路径仅装配 box 和星号，跳过仍为占位实现的 stats、dir。回放 `cli-box.txt` 得到相同的 925 字节 stdout，stderr 为空，保存的 SVG 字节一致。另测新建、保存、修改填充色、撤销，容器行依次显示 `(box) *`、`(box)`、`(box) *`、`(box)`。
 
 合入第 3、4 人的插件后执行 `npm run verify:part5:all`，严格回放全部四个会话。插件激活失败、出现意外的命令错误、缺少预期业务输出或字节差异均使检查失败。验收通过后可用 `npm run verify:part5:all -- --record` 将已通过会话的输出和摘要写入 `doc/part5/expected/`，再复核差异。
 

@@ -124,16 +124,21 @@ export class ConfigPluginLoader {
   }
 
   private readContributes(resolved: string): PluginContributes {
-    // Resolve the entry file first, so a directory plugin sees its own manifest.
-    let dir = path.dirname(resolved);
-    while (true) {
-      const pkgPath = path.join(dir, "package.json");
-      if (fs.existsSync(pkgPath)) {
-        return JSON.parse(fs.readFileSync(pkgPath, "utf8")).contributes ?? {};
+    try {
+      // Walk up looking for package.json next to the entry
+      let dir = path.dirname(resolved);
+      for (let i = 0; i < 6; i++) {
+        const pkgPath = path.join(dir, "package.json");
+        if (fs.existsSync(pkgPath)) {
+          return JSON.parse(fs.readFileSync(pkgPath, "utf8")).contributes ?? {};
+        }
+        const parent = path.dirname(dir);
+        if (parent === dir) break;
+        dir = parent;
       }
-      const parent = path.dirname(dir);
-      if (parent === dir) return {};
-      dir = parent;
+      return {};
+    } catch (error) {
+      throw new Error(`cannot read plugin manifest: ${message(error)}`);
     }
   }
 }
