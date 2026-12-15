@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "scope": "stage-1 readiness smoke, not full Phase 1 regression",
+  "node": "v24.15.0",
+  "optionalPluginsDisabled": 4,
+  "modes": [
+    "final",
+    "default",
+    "disabled-config"
+  ],
+  "successfulInputOutputEqual": true,
+  "sixDefaultShapesRegistered": true,
+  "optionalCommandsAndBoxUnavailable": true,
+  "replUsableAfterExpectedErrors": true
+}
