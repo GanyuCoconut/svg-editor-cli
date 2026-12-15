@@ -14,12 +14,20 @@ function requireNums(type: string, nums: number[], n: number): void {
   }
 }
 
+class BuiltinShapeProvider implements ShapeProvider {
+  constructor(
+    readonly typeName: string,
+    readonly create: (p: CreateParams) => Shape,
+    readonly fromSvg?: ShapeProvider["fromSvg"]
+  ) {}
+}
+
 function provider(
   typeName: string,
   create: (p: CreateParams) => Shape,
   fromSvg?: ShapeProvider["fromSvg"]
 ): ShapeProvider {
-  return { typeName, create, fromSvg };
+  return new BuiltinShapeProvider(typeName, create, fromSvg);
 }
 
 const rect: ShapeProvider = provider(

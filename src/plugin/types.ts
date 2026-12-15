@@ -42,8 +42,10 @@ export interface AttributeHandler {
   /** Must not modify the document. */
   handles(doc: Document, shapeId: string, attr: string): boolean;
   /**
-   * Apply the mutation. On failure throw Error; caller rolls back via undo
-   * if a partial mutation object was already produced — prefer all-or-nothing.
+   * Apply one synchronous mutation. SetCommand restores document-owned state
+   * if this throws before returning. Return undo for the entire successful edit.
+   * Editable state uses own model fields, arrays, Map, Set or Date.
+   * External side effects and ECMAScript #private state are outside rollback.
    */
   apply(
     doc: Document,

@@ -1,3 +1,4 @@
+import { checkpointDocument } from "../model/DocumentCheckpoint";
 import { AttributeMutation } from "../plugin/types";
 import { EditorContext } from "./EditorContext";
 import { ICommand } from "./ICommand";
@@ -42,6 +43,21 @@ export class SetCommand implements ICommand {
       throw new Error(`no such shape: ${this.id}`);
     }
 
+    const restore = this.ctx.extensions.listAttributeHandlers().length
+      ? checkpointDocument(doc) : null;
+    try {
+      return this.applySet();
+    } catch (error) {
+      restore?.();
+      this.mutation = null;
+      this.usedHandler = false;
+      throw error;
+    }
+  }
+
+  private applySet(): string {
+    const doc = this.ctx.requireDocument();
+    const shape = doc.getShape(this.id)!;
     const handlers = this.ctx.extensions
       .listAttributeHandlers()
       .filter((h) => h.handles(doc, this.id, this.attr));

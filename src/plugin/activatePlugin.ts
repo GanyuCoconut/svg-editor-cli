@@ -3,7 +3,7 @@ import { PluginContextImpl } from "./PluginContextImpl";
 import { PluginContributes, SvgPlugin } from "./types";
 
 function sortedCopy(xs: string[] | undefined): string[] {
-  return [...(xs ?? [])].map(String).sort();
+  return [...new Set((xs ?? []).map(String))].sort();
 }
 
 function sameSet(a: string[], b: string[]): boolean {

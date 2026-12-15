@@ -43,7 +43,7 @@ export class History {
     if (this.locked) {
       throw new Error("undo not allowed after io command");
     }
-    const cmd = this.redoStack.pop();
+    const cmd = this.redoStack[this.redoStack.length - 1];
     if (!cmd) {
       throw new Error("nothing to redo");
     }

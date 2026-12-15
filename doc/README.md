@@ -1,165 +1,138 @@
-# Lab1 Phase 1：SVG 编辑器（CLI）
+# SVG CLI · Phase 2 框架设计与核验
 
-## 仓库地址
+作业一架构及重构前依赖图保留于 [Phase 1 架构](phase-1-architecture.md)。当前工作从 `master` 的共享骨架继续开发，兼容基线为 `final`。阶段报告见 [Part 2 清单](part2/development-checklist.md)。
 
-- GitHub：https://github.com/GanyuCoconut/svg-editor-cli
-- Tag：`final`
+## 扩展点清单
 
----
+接口均定义在 `src/plugin/types.ts`，注册表为 `src/plugin/ExtensionRegistry.ts`。表中函数名可直接在源码检索。
 
-## 架构方案
+| 接口及职责 | 注册与内核调用位置 | 当前可核验实现 | 可选插件全关 | 契约违反及错误 |
+|---|---|---|---|---|
+| `ShapeProvider`，创建一种类型及可选 SVG 探测、创建消息 | `registerShape`，`src/factory/ShapeFactory.ts` 的 `create`，`src/io/SvgReader.ts` 的 `parseOrderedNode`，`src/commands/CreateCommand.ts` 的 `execute` | `src/plugins/builtin-shapes/index.ts` 的 `BuiltinShapeProvider` 类实例，六种内置类型。契约测试中的 `Provider`、`CompositeProvider` | 保留 circle、ellipse、g、line、rect、text；禁用复合插件时 `<g data-kind=...>` 读为普通 g | 未知类型报 `unknown shape type: ... (is the plugin loaded?)`；同类重名报 `duplicate registration: shapes/...`；创建前验证子树全部 ID，冲突报 `id already exists: ...` |
+| `CommandContribution`，命令名、help、参数与命令构建 | `registerCommand`，`src/commands/CommandRegistry.ts` 的 `dispatch`，`src/view/HelpPrinter.ts` 的 `print` | 契约测试 `Contribution`，业务 `stats`、`dir` 由 Part 3 完成 | 既有命令及 help 保持作业一；stats、dir 报 unknown command | 重名报 `duplicate registration: commands/...`；`requiresDocument` 在 build 前检查；build/execute 抛错传出，不写入历史 |
+| `TreeDecorator`，为根行或图形行添加后缀 | `registerTreeDecorator`，`src/view/TreePrinter.ts` 的 `applyDecorators`，由 `print`、`printNode` 调用 | 契约测试 `Decorator`；业务类型标签由 Part 4、未保存标签由 Part 5 完成 | 根行和子树均无额外后缀 | 重名报 `duplicate registration: decorators/...`；decorate 抛错传出，REPL 显示 error；只读契约由插件遵守 |
+| `AttributeHandler`，目标及属性匹配、领域修改和整条撤销 | `registerAttributeHandler`，`src/commands/SetCommand.ts` 的 `execute`、`applySet`、`undo`，失败恢复调用 `src/model/DocumentCheckpoint.ts` 的 `checkpointDocument` | 契约测试 `Handler`、`Multi`、`Failing`；业务属性处理由 Part 4 完成 | 无匹配处理器时使用 Phase 1 白名单，未知属性报 `unknown attribute: ...` | 重名报 `duplicate registration: attributes/...`；多命中报 `attribute handler conflict for ...`；处理器抛错恢复文档并保留历史，无白名单重试 |
 
-### 1. 模块划分
+测试替身位于 `tests/framework-contracts.test.cjs`，仅在测试进程装配，未加入默认配置。业务插件完成情况仍需对应成员交付后核验。
 
-| 模块（目录） | 职责 |
-|---|---|
-| `src/cli/` | REPL 入口：读行、注释跳过、提示符 `svg>`、行解析（`LineParser`） |
-| `src/commands/` | Command 模式：`ICommand`、具体命令、`CommandRegistry`、`History`、`EditorContext` |
-| `src/model/` | 领域模型：`Shape` 基类、叶子图形、`Group`（Composite）、`Document` |
-| `src/io/` | SVG 读写：`SvgReader` / `SvgWriter`；缺 id 自动补全并告警 |
-| `src/factory/` | `ShapeFactory`：类型名 → Shape 类 |
-| `src/view/` | `tree` / `show` / `help` 格式化输出 |
+### 具体调用约定
 
-#### 组件图（PlantUML）
+- `ShapeProvider.create` 接收 `CreateParams`，返回新建、未注册的 Shape 子树。它不得修改已有文档。子树 ID 须唯一，`formatCreated` 应为只读且不抛错。`fromSvg` 返回 null 表示跳过，返回 Shape 表示认领。探测时普通 g 提供者排在最后，其余按注册顺序，首个认领生效。
+- `CommandContribution.build(ctx,args)` 接收分词后的参数，返回 ICommand。dispatch 用返回命令的 `isEdit`、`clearsHistory` 处理历史，contribution 中同名字段须与之保持一致。只读命令不入栈，IO 命令锁定并清空历史。失败命令负责自身原子性。
+- `undo`、`redo`、`help`、`tree`、`show` 是 dispatch 保留入口。其余既有命令在插件查找之后分发，因此插件作者应避免复用内置名。目前注册表只拒绝已注册的同类插件名称，未统一保留内置名。
+- 装饰器按注册顺序执行，非空结果前加一个空格。根行的 shape 为 null，后续装饰器接收到的 baseLine 已含前序后缀。返回空串不会新增空格。
+- 处理器通过 Document.getShape 获取目标，通过公开 Shape 方法或自有领域类修改子部件。handles 必须只读。一个成功 apply 返回一个 AttributeMutation，其 undo 恢复此次所有修改。redo 再调用 apply 取得新撤销对象。
+
+## 注册与默认装配
+
+`createApp` → `assembleDefaults` → `activatePlugin` → `PluginContextImpl` → `ExtensionRegistry`，装配完成后建立 EditorContext 和 CommandRegistry。默认能力只有六种图形的类实例，其余三个扩展点初始为空。
+
+`activatePlugin` 是代码、配置装配共用的激活路径。它开始暂存，执行 activate，按四类名称集合比较 contributes，成功后提交。重复注册、激活抛错或清单不匹配均删除本次全部注册，保留已有对象和顺序。嵌套激活在开始前拒绝，避免覆盖外层回滚缓冲。名称快照是副本。插件不得在 activate 返回后保留上下文用于延迟注册，也不得修改已经注册对象的稳定名称。
+
+两条装配路径均已存在。
+
+```typescript
+createApp({ codePlugins: [{ plugin, contributes }] });
+createApp({ configPath: "plugins.config.json" });
+```
+
+配置格式示例继续使用仓库已有配置。相对 module 以配置所在目录解析，`enabled: false` 跳过，options 由加载器传给插件可选 `configure(options)`。公开 SvgPlugin.activate 的签名不变。
+
+```json
+{
+  "plugins": [
+    { "module": "./src/plugins/command-stats", "enabled": false }
+  ]
+}
+```
+
+运行 TypeScript 插件配置使用 `npm run cli -- --config plugins.config.json`。直接运行编译入口时，启用项须指向可由 Node 加载的构建模块。全禁用配置不会尝试解析这些模块。
+
+Part 5 主责配置加载四条失败路径、模块依赖求值错误的分类、配置结构校验和双装配输出一致性。当前加载器对依赖缺失可能误报顶层模块不存在，条目结构也仅有部分校验，尚未宣称通过该部分正式验收。Part 2 的测试验证 activatePlugin 和代码装配的通用契约。
+
+## 重构后的依赖图
 
 ```plantuml
 @startuml
-package "cli" {
-  [Repl]
-  [LineParser]
+package "host / assembly" {
+  [createApp]
+  [assembleDefaults]
+  [ConfigPluginLoader]
 }
-
-package "commands" {
+package "kernel" {
+  [ExtensionRegistry]
+  [activatePlugin]
+  [PluginContextImpl]
+  interface ShapeProvider
+  interface CommandContribution
+  interface TreeDecorator
+  interface AttributeHandler
   [CommandRegistry]
-  [History]
-  [EditorContext]
-  interface ICommand
-  [CreateCommand]
-  [MoveCommand]
-  [GroupCommand]
-}
-
-package "model" {
-  [Document]
-  abstract class Shape
-  class Group
-  class Rect
-  Shape <|-- Group
-  Shape <|-- Rect
-  Document o-- Shape
-  Group o-- Shape
-}
-
-package "factory" {
   [ShapeFactory]
-}
-
-package "io" {
   [SvgReader]
-  [SvgWriter]
-}
-
-package "view" {
   [TreePrinter]
-  [ShowPrinter]
+  [SetCommand]
+  [DocumentCheckpoint]
+  [Document / Shape]
 }
-
-[Repl] --> [CommandRegistry]
-[CommandRegistry] --> ICommand
-ICommand <|.. [CreateCommand]
-[CreateCommand] --> [EditorContext]
-[EditorContext] --> [Document]
-[EditorContext] --> [ShapeFactory]
-[EditorContext] --> [History]
-[SvgReader] --> [Document]
-[SvgWriter] --> [Document]
-[TreePrinter] --> [Document]
+package "plugins" {
+  [builtin-shapes]
+  [optional plugins]
+}
+[createApp] --> [assembleDefaults]
+[createApp] --> [ConfigPluginLoader]
+[assembleDefaults] --> [builtin-shapes]
+[assembleDefaults] --> [activatePlugin]
+[ConfigPluginLoader] --> [activatePlugin]
+[activatePlugin] --> [PluginContextImpl]
+[PluginContextImpl] --> [ExtensionRegistry]
+[builtin-shapes] ..> ShapeProvider
+[optional plugins] ..> ShapeProvider
+[optional plugins] ..> CommandContribution
+[optional plugins] ..> TreeDecorator
+[optional plugins] ..> AttributeHandler
+[CommandRegistry] --> CommandContribution
+[ShapeFactory] --> ShapeProvider
+[SvgReader] --> ShapeProvider
+[TreePrinter] --> TreeDecorator
+[SetCommand] --> AttributeHandler
+[SetCommand] --> [DocumentCheckpoint]
+[DocumentCheckpoint] --> [Document / Shape]
 @enduml
 ```
 
-### 2. 设计模式的选择
+内核不导入 `src/plugins/` 或 `src/host/`，类型名创建通过注册表。CommandRegistry 的 switch 保留作业一命令解析，text 和 g 保留既有参数语法。新增插件命令及图形无需增加按插件名分支。SVG Writer 继续支持既有 Shape 类及 Group 子类，任意新叶子的序列化扩展不在本阶段保证范围。
 
-| 模式 | 落地 |
-|---|---|
-| **Command（必选）** | 编辑命令实现 `execute()` / `undo()`；`History` 维护 undo/redo 栈；一条编辑命令 = 一个 undo 单元；IO 命令 `clearsHistory` 后禁止 undo |
-| **Composite** | `Group` 与叶子同属 `Shape`；`move` / `scale` / `set` / `delete` 对容器与叶子统一入口 |
-| **Factory** | `ShapeFactory.create(type, …)` 集中类型创建 |
+## ADR
 
-按名字分派仅两处（方案标注为待插件化重构）：
+### ADR-001 · 属性处理器冲突与事务
 
-1. `CommandRegistry.build`：命令名 → 命令类  
-2. `ShapeFactory.create`：图形类型名 → 类  
+多个处理器同时命中时拒绝整条命令，错误按注册顺序列出名称。零匹配沿用既有白名单。单匹配成功时把 AttributeMutation 放入一个 SetCommand，undo 一次调用整个 mutation.undo，redo 重新执行并生成新 mutation。
 
-### 3. 依赖方向规则
+有处理器时，SetCommand 在匹配前为文档建立同步检查点。异常时恢复对象自有属性描述符、数组、Map、Set、Date、循环引用及 Symbol 字段，包含索引、父子关系、画布尺寸、文件路径和模型元数据，保留对象身份。这样已入历史的闭包仍引用原对象。处理器成功后丢弃检查点，正常撤销使用插件返回的 undo。失败 execute 不进入历史；失败 redo 在 execute 成功之前不弹出 redo 栈。
 
-```
-cli  →  commands  →  model
-                 ↘  factory → model
-commands / view / io  →  model
-cli  →  view（显示类）
-model  ↛  cli / io / commands
-```
+这一实现按文档大小消耗时间和空间。事务覆盖文档可达的普通可恢复模型状态，插件必须避免外部 IO、副作用、函数闭包内隐藏修改、原型修改、非可逆属性描述符操作及 ECMAScript #private 状态。无法恢复的资源应在 apply 前校验，处理器应优先自行保证原子性。Map、Set、Date 以外的原生内部状态在检查点创建时拒绝。当前领域模型使用受支持字段，插件自定义模型仍需相应测试。
 
-| 规则 | 理由 |
-|---|---|
-| `model` 不依赖外层 | 领域纯净，便于测试与后续 GUI 复用 |
-| `commands` 依赖 `model` + `factory` | 命令编排领域操作 |
-| `io` 只依赖 `model` | SVG ↔ Document 适配器 |
-| `view` 只读 `model` | 显示不进 undo 栈 |
+### ADR-002 · SVG 认领与降级
 
-### 4. 变化点假设
+按注册顺序探测非 g 提供者，最后探测内置 g。可选复合插件禁用时，普通 g 接管分组并保留已解析孩子。未知叶子节点当前忽略，未新增统一告警。Part 4 负责真实 box 的 data-kind 写入及读取验证。本阶段用标记分组测试替身验证认领顺序及禁用降级。
 
-| # | 变化点 | 应对 |
-|---|---|---|
-| 1 | 新增图形类型（`box` 等） | Factory / 后续 ShapeProvider；本阶段未知类型报错 |
-| 2 | 新增编辑命令 | 实现 `ICommand` 并在 Registry 注册 |
-| 3 | CLI → GUI / Agent | `model` + `commands` 与 `cli` 分离 |
-| 4 | 属性白名单变化 | 集中在 `SetCommand` / 各 Shape |
-| 5 | 复杂 transform 栈 | 本阶段直接改几何属性，**暂不预留** |
+### ADR-003 · 清单校验与注册回滚
 
----
+contributes 的四类名称缺省为空，比较集合，顺序及清单中同名重复不影响集合含义。校验在 activate 返回后、commit 前进行，使动态注册结果可核验。暂存期间注册对该激活会话可见，同步失败删除该次注册。重复注册不覆盖旧对象，后续插件可继续激活。暂存只管理注册，不回滚插件私下修改旧对象或外部资源，插件须遵守注册上下文边界。
 
-## 过程记录
+### ADR-004 · 内置图形和子树 ID
 
-1. **先定 Command + History，再铺具体命令**：避免事后补 undo。  
-2. **AI 初稿中 `Document.unregister` 会递归删子 id**：`ungroup` 只需删容器自身 → 增加 `unregisterOne`。  
-3. **读 SVG 用 `preserveOrder`**：普通解析会打乱同级标签顺序，与作业 `tree` 期望不一致。  
-4. **对照 §6 / §6.1 会话脚本回放**：修正 group 非法嵌套错误文案、IO 后 undo 锁定、缺 id 警告格式。  
-5. **`create … in <gid>`**：在 `LineParser.extractInClause` 解析，创建时即挂入容器，与事后 `group`/`addto` 分工明确。
+六种内置提供者使用 BuiltinShapeProvider 类实例，构造参数保留原来的创建与解析函数。CreateCommand 在任何 registerTree 之前检查子树内部重复和已有文档 ID 冲突，失败时不写索引，不挂接子树，不清空 redo。测试替身模拟复合子树，真实 box 的模型及业务仍由 Part 4 交付。
 
----
+## 核验及分工边界
 
-## 一致性自查
-
-1. **模块划分**：实际目录与方案表一致（`cli` / `commands` / `model` / `io` / `factory` / `view`）。  
-2. **依赖方向**：`model` 无反向依赖；按名分派仅 `CommandRegistry` 与 `ShapeFactory`。
-
-**修订记录**
-
-| 日期 | 内容 |
-|---|---|
-| 2026-10-22 | 增加 `Document.unregisterOne`，修复 ungroup 误清子 id |
-| 2026-10-22 | SvgReader 改为 preserveOrder，保证读回顺序 |
-
----
-
-## 质量保证手段
-
-| 手段 | 说明 |
-|---|---|
-| 会话回放 | 作业 §6 典型会话、§6.1 流程图案例均已脚本跑通 |
-| 错误约定 | id 冲突、非法 group、IO 后 undo、无文档等输出 `error:` 前缀 |
-| 往返 | `save` → `read`；缺 id 文件出现 `warning: assigned id rect1 to unnamed <rect>` |
-| 类型检查 | `tsc --noEmit` 通过 |
-| git | 分步提交，最终 tag `final` |
-
----
-
-## 运行方式
-
-```bash
-npm install
-npm run cli
+```powershell
+npm ci
+npm run test:contracts
+npm run test:regression
 ```
 
-提示符为 `svg>`，`#` 开头为注释。
+框架测试核验四个扩展点和注册事务，回归比较 final、默认及全禁用配置。测试原始 TAP 证据位于 `doc/part2/evidence/`。完整报告见 [第三阶段](part2/stage-3-report.md)。
+
+Part 3 维护 stats、dir、目录适配器及其测试。Part 4 维护 box 业务、属性处理、类型标签及 ADR 补充。Part 5 维护未保存标签、dirty 语义、配置加载测试及双装配。Part 2 后续生成 Metrics 并复核插件集成。当前文档不能代替各人的真实插件验收，也没有提前创建 p2 标签。

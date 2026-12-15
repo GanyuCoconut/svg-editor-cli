@@ -27,6 +27,7 @@ export class ExtensionRegistry {
   } | null = null;
 
   beginStaging(): void {
+    if (this.staging) throw new Error("plugin activation already in progress");
     this.staging = {
       shapes: [],
       commands: [],

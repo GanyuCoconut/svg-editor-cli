@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: shapes duplicate rejects new plugin and preserves committed objects
+ok 1 - shapes duplicate rejects new plugin and preserves committed objects
+  ---
+  duration_ms: 1.8783
+  type: 'test'
+  ...
+# Subtest: shapes contributes mismatch rolls back
+ok 2 - shapes contributes mismatch rolls back
+  ---
+  duration_ms: 0.2467
+  type: 'test'
+  ...
+# Subtest: commands duplicate rejects new plugin and preserves committed objects
+ok 3 - commands duplicate rejects new plugin and preserves committed objects
+  ---
+  duration_ms: 0.181
+  type: 'test'
+  ...
+# Subtest: commands contributes mismatch rolls back
+ok 4 - commands contributes mismatch rolls back
+  ---
+  duration_ms: 0.1217
+  type: 'test'
+  ...
+# Subtest: decorators duplicate rejects new plugin and preserves committed objects
+ok 5 - decorators duplicate rejects new plugin and preserves committed objects
+  ---
+  duration_ms: 0.132
+  type: 'test'
+  ...
+# Subtest: decorators contributes mismatch rolls back
+ok 6 - decorators contributes mismatch rolls back
+  ---
+  duration_ms: 0.1037
+  type: 'test'
+  ...
+# Subtest: attributes duplicate rejects new plugin and preserves committed objects
+ok 7 - attributes duplicate rejects new plugin and preserves committed objects
+  ---
+  duration_ms: 0.1547
+  type: 'test'
+  ...
+# Subtest: attributes contributes mismatch rolls back
+ok 8 - attributes contributes mismatch rolls back
+  ---
+  duration_ms: 0.1503
+  type: 'test'
+  ...
+# Subtest: throw rolls back all four categories and next plugin can register
+ok 9 - throw rolls back all four categories and next plugin can register
+  ---
+  duration_ms: 0.3333
+  type: 'test'
+  ...
+# Subtest: snapshot arrays are independent and manifests compare unordered name sets
+ok 10 - snapshot arrays are independent and manifests compare unordered name sets
+  ---
+  duration_ms: 0.2587
+  type: 'test'
+  ...
+# Subtest: default six providers are class instances and optional points are empty
+ok 11 - default six providers are class instances and optional points are empty
+  ---
+  duration_ms: 0.3507
+  type: 'test'
+  ...
+# Subtest: shape provider creates through factory and undo/redo without kernel names
+ok 12 - shape provider creates through factory and undo/redo without kernel names
+  ---
+  duration_ms: 1.099
+  type: 'test'
+  ...
+# Subtest: fromSvg probes non-g providers and falls back to ordinary g when disabled
+ok 13 - fromSvg probes non-g providers and falls back to ordinary g when disabled
+  ---
+  duration_ms: 2.4308
+  type: 'test'
+  ...
+# Subtest: composite internal id collision leaves document, index and history intact
+ok 14 - composite internal id collision leaves document, index and history intact
+  ---
+  duration_ms: 0.6345
+  type: 'test'
+  ...
+# Subtest: composite existing id collision leaves document, index and history intact
+ok 15 - composite existing id collision leaves document, index and history intact
+  ---
+  duration_ms: 0.2123
+  type: 'test'
+  ...
+# Subtest: command dispatch, arguments and help come from contribution
+ok 16 - command dispatch, arguments and help come from contribution
+  ---
+  duration_ms: 0.3473
+  type: 'test'
+  ...
+# Subtest: command requiresDocument prevents build, built command flags control history
+ok 17 - command requiresDocument prevents build, built command flags control history
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: failed code plugin preserves defaults and later plugin still activates
+ok 18 - failed code plugin preserves defaults and later plugin still activates
+  ---
+  duration_ms: 0.1824
+  type: 'test'
+  ...
+# Subtest: decorators run in registration order on root and subtree, no empty suffix space
+ok 19 - decorators run in registration order on root and subtree, no empty suffix space
+  ---
+  duration_ms: 0.4192
+  type: 'test'
+  ...
+# Subtest: attribute handler changes multiple children as one undo/redo unit
+ok 20 - attribute handler changes multiple children as one undo/redo unit
+  ---
+  duration_ms: 0.7946
+  type: 'test'
+  ...
+# Subtest: attribute conflict refuses all handlers and leaves redo available
+ok 21 - attribute conflict refuses all handlers and leaves redo available
+  ---
+  duration_ms: 0.4181
+  type: 'test'
+  ...
+# Subtest: no handler uses whitelist and rejects unknown attributes
+ok 22 - no handler uses whitelist and rejects unknown attributes
+  ---
+  duration_ms: 0.1628
+  type: 'test'
+  ...
+# Subtest: partial handler failure restores values, structure, index, metadata and object identity
+ok 23 - partial handler failure restores values, structure, index, metadata and object identity
+  ---
+  duration_ms: 0.5871
+  type: 'test'
+  ...
+# Subtest: handler failure preserves locked history
+ok 24 - handler failure preserves locked history
+  ---
+  duration_ms: 0.3014
+  type: 'test'
+  ...
+# Subtest: nested activation refuses before replacing the outer rollback buffer
+ok 25 - nested activation refuses before replacing the outer rollback buffer
+  ---
+  duration_ms: 0.1033
+  type: 'test'
+  ...
+# Subtest: contributes list is interpreted as a set
+ok 26 - contributes list is interpreted as a set
+  ---
+  duration_ms: 0.0786
+  type: 'test'
+  ...
+# Subtest: failed redo preserves redo entry and restores handler changes
+ok 27 - failed redo preserves redo entry and restores handler changes
+  ---
+  duration_ms: 0.8292
+  type: 'test'
+  ...
+# Subtest: throwing predicate restores model and leaves existing history usable
+ok 28 - throwing predicate restores model and leaves existing history usable
+  ---
+  duration_ms: 0.3752
+  type: 'test'
+  ...
+# Subtest: checkpoint restores cyclic symbol fields and Date values
+ok 29 - checkpoint restores cyclic symbol fields and Date values
+  ---
+  duration_ms: 0.496
+  type: 'test'
+  ...
+# Subtest: kernel sources do not import concrete plugins or host assembly
+ok 30 - kernel sources do not import concrete plugins or host assembly
+  ---
+  duration_ms: 2.9824
+  type: 'test'
+  ...
+# Subtest: unsupported native state is rejected before attribute mutation
+ok 31 - unsupported native state is rejected before attribute mutation
+  ---
+  duration_ms: 0.2729
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 157.3875

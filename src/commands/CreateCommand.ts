@@ -43,17 +43,15 @@ export class CreateCommand implements ICommand {
     }
     // registerTree covers composite providers that create children (e.g. box).
     // Pre-check entire subtree ids so composite plugins (box) never leave a partial register.
-    const ids: string[] = [];
+    const ids = new Set<string>();
     const collect = (s: import("../model/Shape").Shape): void => {
-      ids.push(s.id);
+      if (ids.has(s.id) || doc.hasId(s.id)) {
+        throw new Error(`id already exists: ${s.id}`);
+      }
+      ids.add(s.id);
       if (s.isContainer()) s.getChildren().forEach(collect);
     };
     collect(shape);
-    for (const id of ids) {
-      if (doc.hasId(id)) {
-        throw new Error(`id already exists: ${id}`);
-      }
-    }
     doc.registerTree(shape);
     doc.addToContainer(shape, this.containerId);
     this.created = shape;
