@@ -1,17 +1,26 @@
 import * as readline from "readline";
-import { createApp } from "../host/createApp";
+import { AppOptions, createApp } from "../host/createApp";
 
-function parseArgs(argv: string[]): { configPath?: string } {
+async function parseArgs(argv: string[]): Promise<AppOptions> {
   const idx = argv.indexOf("--config");
-  if (idx >= 0 && argv[idx + 1]) {
+  if (idx >= 0) {
+    if (!argv[idx + 1]) console.error("error: invalid plugin config");
     return { configPath: argv[idx + 1] };
+  }
+  const code = argv.indexOf("--code");
+  if (code >= 0) {
+    const { profiles } = await import("../host/assembleCodePlugins");
+    const name = argv[code + 1] ?? "default";
+    if (Object.prototype.hasOwnProperty.call(profiles, name)) {
+      return { codePlugins: await profiles[name]() };
+    }
+    console.error(`error: unknown code profile: ${name}`);
   }
   return {};
 }
 
-function main(): void {
-  const { configPath } = parseArgs(process.argv.slice(2));
-  const { commands } = createApp({ configPath });
+async function main(): Promise<void> {
+  const { commands } = createApp(await parseArgs(process.argv.slice(2)));
 
   console.log("svg-editor 0.1 — type 'help' for commands");
   console.log("");
@@ -43,4 +52,4 @@ function main(): void {
   });
 }
 
-main();
+void main();
