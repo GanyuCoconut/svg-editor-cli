@@ -3,6 +3,6 @@
     { "module": "./src/plugins/command-stats", "enabled": false },
     { "module": "./src/plugins/command-dir", "enabled": false },
     { "module": "./src/plugins/shape-box", "enabled": false },
-    { "module": "./src/plugins/tree-modified-star", "enabled": false }
+    { "module": "./src/plugins/tree-modified-star", "enabled": true }
   ]
 }
