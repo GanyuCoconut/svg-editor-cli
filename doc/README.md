@@ -144,3 +144,5 @@ Part 3 维护 stats、dir、目录适配器及其测试。Part 4 维护 box 业�
 ## 集成准备
 
 第五阶段的成员依赖、待验收组合及证据流程见 [集成准备清单](part2/stage-5-preparation.md)。使用 `npm run verify:framework` 统一运行框架检查，真实插件验收状态另行记录。
+
+box 已接入第五阶段独立分支，PR #1 已合并 master。[box 集成验收报告](part2/stage-5-box-report.md) 记录验证范围、证据和待验收项。使用 `npm run verify:box` 复验。

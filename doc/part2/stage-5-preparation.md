@@ -62,3 +62,7 @@ summary.json 的 passed 只表示框架测试通过。realPluginAcceptance 始�
 5. 全部业务与组合通过后，在团队确认的最终提交上重新生成 Metrics，与 Part 6 协调 p2，再从干净检出验证标签。
 
 既有 final 的 group undo 丢失成员 ID 问题仍由基线回归明确记录，当前没有变更该行为。第四阶段 Metrics 是固定提交阶段报告，第五阶段准备没有修改运行源码，不覆盖原报告。最终统计须随真实插件成果重跑。
+
+## 最新进展
+
+Part 4 的 PR #1 已按作者目标合并到 master，box 独立集成验收通过，详见 [box 验收报告](stage-5-box-report.md)。上文待验收矩阵为准备阶段快照，以此更新为准。Part 5 已提交 PR #2，尚待审查与接入。

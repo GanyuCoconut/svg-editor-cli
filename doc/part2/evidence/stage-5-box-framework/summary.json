@@ -1,0 +1,46 @@
+{
+  "scope": "framework-only",
+  "commit": "912af193ec8b6f6f5aba53c2e738ca8ffdb30dc2",
+  "worktreeStatus": "",
+  "passed": true,
+  "realPluginAcceptance": "pending",
+  "releaseReady": false,
+  "steps": [
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "verification-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "contracts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "metrics",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

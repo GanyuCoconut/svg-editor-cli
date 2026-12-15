@@ -1,0 +1,14 @@
+✔ all framework steps retain evidence while plugin and release acceptance remain pending (16.5105ms)
+✔ nonzero status stops immediately and retains stdout and stderr (4.9051ms)
+✔ spawn failure is recorded and fails verification (4.0304ms)
+✔ signal termination fails verification (3.0064ms)
+✔ existing evidence is never overwritten (3.606ms)
+✔ Git metadata failure cannot produce a successful report (1.7858ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.977

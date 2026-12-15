@@ -1,0 +1,5 @@
+
+> svg-editor-cli@0.1.0 test:shape-box
+> ts-node --project tsconfig.tests.json tests/shape-box.test.ts
+
+shape-box tests passed

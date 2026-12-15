@@ -1,0 +1,21 @@
+
+> svg-editor-cli@0.1.0 test:integration:box
+> npm run build && node --test tests/box-integration.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ assignment version B produces equivalent code/config output and SVG (15.5242ms)
+✔ last derived child ID collision leaves no partial registration and preserves redo (0.9015ms)
+✔ malformed read preserves current document and history (5.625ms)
+✔ disabled box degrades saved composite into an ordinary group (1.0957ms)
+✔ real ts-node CLI config entry replays version B through both plugin paths (2800.8902ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2959.3126
