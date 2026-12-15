@@ -1,0 +1,16 @@
+init 800 600
+tree
+create g layer
+create rect card 10 20 160 60 blue in layer
+create text caption 20 55 "待办" in layer
+tree
+save card.svg
+tree
+set card fill red
+tree
+undo
+tree
+redo
+tree layer
+save
+tree

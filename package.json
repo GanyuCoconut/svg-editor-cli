@@ -5,6 +5,8 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
+    "test:part5": "npm run build && node -r ts-node/register --test tests/part5-loader.test.cjs tests/part5-star.test.cjs && node scripts/verify-part5.cjs",
+    "verify:part5:all": "node scripts/verify-part5.cjs --all",
     "build": "tsc",
     "cli": "ts-node src/cli/Repl.ts",
     "start": "node dist/cli/Repl.js",

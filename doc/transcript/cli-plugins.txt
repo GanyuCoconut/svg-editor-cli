@@ -1,0 +1,12 @@
+dir
+init 800 600
+stats
+create g layer
+create rect r 1 2 30 40 red in layer
+create circle c 10 20 5 blue in layer
+stats
+dir
+tree
+undo
+stats
+dir
