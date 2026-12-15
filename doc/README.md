@@ -136,3 +136,7 @@ npm run test:regression
 框架测试核验四个扩展点和注册事务，回归比较 final、默认及全禁用配置。测试原始 TAP 证据位于 `doc/part2/evidence/`。完整报告见 [第三阶段](part2/stage-3-report.md)。
 
 Part 3 维护 stats、dir、目录适配器及其测试。Part 4 维护 box 业务、属性处理、类型标签及 ADR 补充。Part 5 维护未保存标签、dirty 语义、配置加载测试及双装配。Part 2 后续生成 Metrics 并复核插件集成。当前文档不能代替各人的真实插件验收，也没有提前创建 p2 标签。
+
+## Metrics
+
+统计工具与口径见 [Metrics 说明](../docs/metrics/README.md)，当前固定提交的结果见 [生成报告](../docs/metrics/summary.md)。使用 `npm run metrics -- --from final --to HEAD` 生成阶段统计，最终以团队确认的 p2 为目标重跑。数值由 Git 历史和 TypeScript AST 自动生成，VS Code 仓库单独列出。

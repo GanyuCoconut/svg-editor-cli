@@ -7,7 +7,7 @@
 | 1 | 仓库、基线、环境、回归范围 | 正确仓库和作业文档 | 已完成，见 stage-1-report.md |
 | 2 | 自动化作业一完整回归 | 阶段 1 | 已完成，见 [stage-2-report.md](stage-2-report.md) |
 | 3 | 契约核验和扩展点清单 | 基线回归工具 | 已完成，见 [stage-3-report.md](stage-3-report.md) |
-| 4 | 双版本 Metrics 与首次报告 | 可解析的 Git 版本 | 待开发，可独立推进 |
+| 4 | 双版本 Metrics 与首次报告 | 可解析的 Git 版本 | 已完成，见 [stage-4-report.md](stage-4-report.md) |
 | 5 | 真实插件集成复验 | 第 3—5 人对应插件逐个可用 | 待协作 |
 | 6 | 最终证据、统计和 p2 | CLI 成果齐备，第 6 人协调 | 待收尾 |
 

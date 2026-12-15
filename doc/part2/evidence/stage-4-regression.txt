@@ -1,0 +1,35 @@
+
+> svg-editor-cli@0.1.0 test:regression
+> node --test scripts/regression.test.cjs && node scripts/regression.cjs
+
+✔ reject one added byte in stdout (2.5046ms)
+✔ reject one added byte in stderr (0.3485ms)
+✔ reject one added byte in demo.svg (0.3366ms)
+✔ reject unexpected errors even if all CLIs exit successfully (0.9292ms)
+✔ help syntax is not a prompt (0.2973ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.0484
+
+added 28 packages in 1s
+cli-1 / final
+cli-1 / default
+cli-1 / disabled
+cli-flowchart-a / final
+cli-flowchart-a / default
+cli-flowchart-a / disabled
+cli-shapes / final
+cli-shapes / default
+cli-shapes / disabled
+cli-errors / final
+cli-errors / default
+cli-errors / disabled
+cli-group-undo / final
+cli-group-undo / default
+cli-group-undo / disabled
+All modes match final. Known issue: group undo loses member IDs.

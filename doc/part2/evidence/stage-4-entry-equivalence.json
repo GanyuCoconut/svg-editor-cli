@@ -1,0 +1,27 @@
+{
+  "targetCommit": "4e959932e615af6b2ef5f70353cb2eb5619ca338",
+  "nodeEntry": "npm run metrics -- --from final --to <targetCommit>",
+  "powerShellEntry": "powershell -NoProfile -File scripts/metrics.ps1 -FromTag final -ToRef <targetCommit> -OutDir <temp>",
+  "files": [
+    {
+      "file": "metrics.json",
+      "sha256": "3e253d6e2c2e7b7eba7e02ab45e29ab954ef8c438dd26b53a79b73da60328e91",
+      "identical": true
+    },
+    {
+      "file": "summary.md",
+      "sha256": "820392e4301653fecf67c4ec4a856101feca54a12e5d80d0efd75672771f358e",
+      "identical": true
+    },
+    {
+      "file": "file-inventory.csv",
+      "sha256": "443f259a7dc3ed94c6e42f834260422568a257a8c9833ffde2f1d8c2045455a4",
+      "identical": true
+    },
+    {
+      "file": "function-complexity.csv",
+      "sha256": "29b0935eecceacbd303745a2df98800bef26e1d2be18d1e2146d5606bfa65780",
+      "identical": true
+    }
+  ]
+}

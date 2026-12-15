@@ -1,0 +1,47 @@
+
+> svg-editor-cli@0.1.0 test:contracts
+> npm run build && node --test tests/framework-contracts.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ shapes duplicate rejects new plugin and preserves committed objects (1.8099ms)
+✔ shapes contributes mismatch rolls back (0.3905ms)
+✔ commands duplicate rejects new plugin and preserves committed objects (0.2799ms)
+✔ commands contributes mismatch rolls back (0.1522ms)
+✔ decorators duplicate rejects new plugin and preserves committed objects (0.1726ms)
+✔ decorators contributes mismatch rolls back (0.1365ms)
+✔ attributes duplicate rejects new plugin and preserves committed objects (0.1752ms)
+✔ attributes contributes mismatch rolls back (0.13ms)
+✔ throw rolls back all four categories and next plugin can register (0.5502ms)
+✔ snapshot arrays are independent and manifests compare unordered name sets (0.2311ms)
+✔ default six providers are class instances and optional points are empty (0.3666ms)
+✔ shape provider creates through factory and undo/redo without kernel names (1.1252ms)
+✔ fromSvg probes non-g providers and falls back to ordinary g when disabled (2.4332ms)
+✔ composite internal id collision leaves document, index and history intact (0.6835ms)
+✔ composite existing id collision leaves document, index and history intact (0.2038ms)
+✔ command dispatch, arguments and help come from contribution (0.3671ms)
+✔ command requiresDocument prevents build, built command flags control history (0.266ms)
+✔ failed code plugin preserves defaults and later plugin still activates (0.1883ms)
+✔ decorators run in registration order on root and subtree, no empty suffix space (0.4191ms)
+✔ attribute handler changes multiple children as one undo/redo unit (0.7774ms)
+✔ attribute conflict refuses all handlers and leaves redo available (0.3805ms)
+✔ no handler uses whitelist and rejects unknown attributes (0.1451ms)
+✔ partial handler failure restores values, structure, index, metadata and object identity (0.5789ms)
+✔ handler failure preserves locked history (0.2852ms)
+✔ nested activation refuses before replacing the outer rollback buffer (0.0974ms)
+✔ contributes list is interpreted as a set (0.0833ms)
+✔ failed redo preserves redo entry and restores handler changes (0.8387ms)
+✔ throwing predicate restores model and leaves existing history usable (0.2544ms)
+✔ checkpoint restores cyclic symbol fields and Date values (0.4137ms)
+✔ kernel sources do not import concrete plugins or host assembly (3.1531ms)
+✔ unsupported native state is rejected before attribute mutation (0.4516ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.8401
