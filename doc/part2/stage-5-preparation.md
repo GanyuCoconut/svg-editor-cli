@@ -34,7 +34,7 @@ summary.json 的 passed 只表示框架测试通过。realPluginAcceptance 始�
 
 按各成员可用提交逐项接入，无需等三人同时完成。交付记录建议包含分支及提交、测试命令、装配入口、示例输入和已知问题，缺少某项时先检查仓库现有资料，不增加额外审批要求。
 
-插件实目录为 plugins/command-stats、plugins/command-dir、plugins/shape-box、plugins/tree-modified-star。src/plugins 下的相应目录为兼容转发入口，接入时同时核对实际导出、package.json contributes 与编译后路径，不根据 handoff 中的旧路径搬迁目录。
+当前 plugins/ 与 src/plugins/ 下均存在同名占位实现，并非转发关系。默认 plugins.config.json 指向 src/plugins/，handoff 也以此路径为主。接入时核对成员实际修改目录、配置 module、package.json contributes 与编译后路径，防止改了一份而运行了另一份。此阶段保留现有目录和默认配置。
 
 ## 待执行的组合矩阵
 
