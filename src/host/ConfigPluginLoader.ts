@@ -3,15 +3,53 @@ import * as path from "path";
 import { ExtensionRegistry } from "../plugin/ExtensionRegistry";
 import { activatePlugin } from "../plugin/activatePlugin";
 import {
+  PluginConfigEntry,
   PluginContributes,
   PluginsFile,
   SvgPlugin,
 } from "../plugin/types";
 
-/**
- * Assembly-side loader (NOT kernel). Resolves modules by string name only —
- * no hard-coded plugin imports or name switch tables.
- */
+function validEntry(entry: PluginConfigEntry): boolean {
+  return (
+    typeof entry?.module === "string" &&
+    entry.module.trim().length > 0 &&
+    (entry.enabled === undefined || typeof entry.enabled === "boolean") &&
+    (entry.options === undefined ||
+      (entry.options !== null &&
+        typeof entry.options === "object" &&
+        !Array.isArray(entry.options)))
+  );
+}
+
+function message(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/** Both assembly modes configure before entering the same registration transaction. */
+export function activateConfiguredPlugin(
+  registry: ExtensionRegistry,
+  plugin: SvgPlugin & { configure?(options: Record<string, unknown>): void },
+  contributes: PluginContributes | undefined,
+  options: Record<string, unknown> | undefined,
+  log: (line: string) => void
+): void {
+  try {
+    if (options) plugin.configure?.(options);
+    activatePlugin(registry, plugin, contributes);
+  } catch (error) {
+    const reason = message(error);
+    if (
+      reason.startsWith("plugin manifest mismatch:") ||
+      reason.startsWith("duplicate registration:")
+    ) {
+      log(`error: ${reason}`);
+    } else {
+      log(`error: plugin failed to activate: ${plugin.name} (${reason})`);
+    }
+  }
+}
+
+/** Assembly-side loader. Resolve modules by string name only. */
 export class ConfigPluginLoader {
   constructor(
     private readonly registry: ExtensionRegistry,
@@ -20,34 +58,20 @@ export class ConfigPluginLoader {
   ) {}
 
   loadFromFile(configPath: string): void {
-    let raw: string;
-    try {
-      raw = fs.readFileSync(configPath, "utf8");
-    } catch {
-      this.log(`error: invalid plugin config`);
-      return;
-    }
-
     let parsed: PluginsFile;
     try {
-      parsed = JSON.parse(raw) as PluginsFile;
-      if (!parsed || !Array.isArray(parsed.plugins)) {
-        throw new Error("missing plugins array");
+      parsed = JSON.parse(fs.readFileSync(configPath, "utf8"));
+      // Reject the whole file before any module can run.
+      if (!Array.isArray(parsed?.plugins) || !parsed.plugins.every(validEntry)) {
+        throw new Error("invalid plugins array");
       }
     } catch {
-      this.log(`error: invalid plugin config`);
+      this.log("error: invalid plugin config");
       return;
     }
 
     for (const entry of parsed.plugins) {
-      if (!entry || typeof entry.module !== "string") {
-        this.log(`error: invalid plugin config`);
-        continue;
-      }
-      if (entry.enabled === false) {
-        continue;
-      }
-      this.loadOne(entry.module, entry.options);
+      if (entry.enabled !== false) this.loadOne(entry.module, entry.options);
     }
   }
 
@@ -55,131 +79,61 @@ export class ConfigPluginLoader {
     moduleId: string,
     options: Record<string, unknown> | undefined
   ): void {
-    let mod: unknown;
+    let resolved: string;
     try {
-      const resolved = this.resolveModule(moduleId);
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
-      mod = require(resolved);
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      // Distinguish missing module vs evaluate failure when possible
-      if (
-        /Cannot find module/i.test(msg) ||
-        (e as NodeJS.ErrnoException)?.code === "MODULE_NOT_FOUND"
-      ) {
+      resolved = this.resolveModule(moduleId);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException)?.code === "MODULE_NOT_FOUND") {
         this.log(`error: plugin not found: ${moduleId}`);
       } else {
-        this.log(
-          `error: plugin failed to activate: ${moduleId} (${msg})`
-        );
+        this.log(`error: plugin failed to activate: ${moduleId} (${message(error)})`);
       }
       return;
     }
 
-    const plugin = this.extractDefault(mod, moduleId);
-    if (!plugin) {
-      this.log(`error: plugin has no default export: ${moduleId}`);
-      return;
-    }
-
-    // Optional: pass options via activate if plugin defines configure — not required.
-    const configurable = plugin as SvgPlugin & {
-      configure?: (o: Record<string, unknown>) => void;
-    };
-    if (options && typeof configurable.configure === "function") {
-      try {
-        configurable.configure(options);
-      } catch (e) {
-        const reason = e instanceof Error ? e.message : String(e);
-        this.log(
-          `error: plugin failed to activate: ${plugin.name} (${reason})`
-        );
+    // Once resolved, MODULE_NOT_FOUND is a dependency failure, not a missing plugin.
+    try {
+      const plugin = require(resolved)?.default;
+      if (
+        !plugin ||
+        typeof plugin !== "object" ||
+        typeof plugin.name !== "string" ||
+        typeof plugin.activate !== "function"
+      ) {
+        this.log(`error: plugin has no default export: ${moduleId}`);
         return;
       }
-    }
-
-    const contributes = this.readContributes(moduleId);
-    try {
-      activatePlugin(this.registry, plugin, contributes);
-    } catch (e) {
-      const reason = e instanceof Error ? e.message : String(e);
-      if (reason.startsWith("plugin manifest mismatch:")) {
-        this.log(`error: ${reason}`);
-      } else if (reason.startsWith("duplicate registration:")) {
-        this.log(`error: ${reason}`);
-      } else {
-        this.log(
-          `error: plugin failed to activate: ${plugin.name} (${reason})`
-        );
-      }
+      activateConfiguredPlugin(
+        this.registry,
+        plugin,
+        this.readContributes(resolved),
+        options,
+        this.log
+      );
+    } catch (error) {
+      const reason = message(error).split("\n")[0]; // omit Node's require stack
+      this.log(`error: plugin failed to activate: ${moduleId} (${reason})`);
     }
   }
 
   private resolveModule(moduleId: string): string {
     if (moduleId.startsWith("./") || moduleId.startsWith("../")) {
-      return path.resolve(this.configDir, moduleId);
+      return require.resolve(path.resolve(this.configDir, moduleId));
     }
-    // Package names: let Node resolve from cwd / node_modules
     return require.resolve(moduleId, { paths: [this.configDir, process.cwd()] });
   }
 
-  private extractDefault(mod: unknown, moduleId: string): SvgPlugin | null {
-    const candidate =
-      mod && typeof mod === "object" && "default" in (mod as object)
-        ? (mod as { default: unknown }).default
-        : mod;
-    if (
-      candidate &&
-      typeof candidate === "object" &&
-      typeof (candidate as SvgPlugin).name === "string" &&
-      typeof (candidate as SvgPlugin).activate === "function"
-    ) {
-      return candidate as SvgPlugin;
-    }
-    // Also accept module.exports = { name, activate } without .default under CJS interop
-    if (
-      mod &&
-      typeof mod === "object" &&
-      typeof (mod as SvgPlugin).name === "string" &&
-      typeof (mod as SvgPlugin).activate === "function"
-    ) {
-      return mod as SvgPlugin;
-    }
-    void moduleId;
-    return null;
-  }
-
-  private readContributes(moduleId: string): PluginContributes | undefined {
-    try {
-      const resolved = this.resolveModule(moduleId);
-      // Walk up looking for package.json next to the entry
-      let dir = path.dirname(resolved);
-      for (let i = 0; i < 6; i++) {
-        const pkgPath = path.join(dir, "package.json");
-        if (fs.existsSync(pkgPath)) {
-          const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")) as {
-            contributes?: PluginContributes;
-            name?: string;
-          };
-          return pkg.contributes ?? {
-            shapes: [],
-            commands: [],
-            decorators: [],
-            attributes: [],
-          };
-        }
-        const parent = path.dirname(dir);
-        if (parent === dir) break;
-        dir = parent;
+  private readContributes(resolved: string): PluginContributes {
+    // Resolve the entry file first, so a directory plugin sees its own manifest.
+    let dir = path.dirname(resolved);
+    while (true) {
+      const pkgPath = path.join(dir, "package.json");
+      if (fs.existsSync(pkgPath)) {
+        return JSON.parse(fs.readFileSync(pkgPath, "utf8")).contributes ?? {};
       }
-    } catch {
-      // no package.json — treat as empty contributes (still activate)
+      const parent = path.dirname(dir);
+      if (parent === dir) return {};
+      dir = parent;
     }
-    return {
-      shapes: [],
-      commands: [],
-      decorators: [],
-      attributes: [],
-    };
   }
 }
