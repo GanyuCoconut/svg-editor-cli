@@ -153,7 +153,14 @@ export class ConfigPluginLoader {
     try {
       const resolved = this.resolveModule(moduleId);
       // Walk up looking for package.json next to the entry
-      let dir = path.dirname(resolved);
+      // Directory modules (the common `./src/plugins/foo` form) must start
+      // their search in that directory; file modules start beside the file.
+      let dir = resolved;
+      try {
+        if (!fs.statSync(resolved).isDirectory()) dir = path.dirname(resolved);
+      } catch {
+        dir = path.dirname(resolved);
+      }
       for (let i = 0; i < 6; i++) {
         const pkgPath = path.join(dir, "package.json");
         if (fs.existsSync(pkgPath)) {

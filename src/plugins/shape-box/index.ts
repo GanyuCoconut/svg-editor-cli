@@ -1,10 +1,21 @@
-import { SvgPlugin } from "../../plugin/types";
+import {
+  PluginContext,
+  SvgPlugin,
+} from "../../plugin/types";
+import { BoxAttributeHandler } from "./BoxAttributeHandler";
+import { BoxShapeProvider } from "./BoxShapeProvider";
+import { BoxTypeLabelDecorator } from "./BoxTypeLabelDecorator";
 
-/** STUB — Part 4 fills in. */
+export { BoxAttributeHandler } from "./BoxAttributeHandler";
+export { BoxShapeProvider } from "./BoxShapeProvider";
+export { BoxTypeLabelDecorator } from "./BoxTypeLabelDecorator";
+
 const plugin: SvgPlugin = {
   name: "@svgframe/plugin-shape-box",
-  activate() {
-    throw new Error("plugin-shape-box not implemented (see handoffs/04-shape-box.md)");
+  activate(ctx: PluginContext): void {
+    ctx.registerShape(new BoxShapeProvider());
+    ctx.registerAttributeHandler(new BoxAttributeHandler());
+    ctx.registerTreeDecorator(new BoxTypeLabelDecorator());
   },
 };
 

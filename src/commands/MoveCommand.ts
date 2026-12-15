@@ -28,6 +28,8 @@ export class MoveCommand implements ICommand {
     }
     shape.moveBy(this.dx, this.dy);
     this.done = true;
+    const formatted = this.formatProviderMove(shape, this.dx, this.dy, false);
+    if (formatted !== undefined) return formatted;
     if (shape.isContainer()) {
       return `g#${shape.id} moved by (${this.dx},${this.dy})`;
     }
@@ -39,10 +41,25 @@ export class MoveCommand implements ICommand {
     const shape = doc.getShape(this.id);
     if (!shape || !this.done) return "";
     shape.moveBy(-this.dx, -this.dy);
+    const formatted = this.formatProviderMove(shape, -this.dx, -this.dy, true);
+    if (formatted !== undefined) return formatted;
     if (shape.isContainer()) {
       return `g#${shape.id} moved back by (${-this.dx},${-this.dy})`;
     }
     return `${shape.typeName}#${shape.id} moved back to ${this.positionOf(shape)}`;
+  }
+
+  private formatProviderMove(
+    shape: import("../model/Shape").Shape,
+    dx: number,
+    dy: number,
+    undo: boolean
+  ): string | undefined {
+    const dataKind = shape.getDataKind();
+    if (!dataKind) return undefined;
+    return this.ctx.extensions
+      .getShape(dataKind)
+      ?.formatMoved?.(shape, dx, dy, undo);
   }
 
   private positionOf(shape: Circle | Ellipse | Rect | TextShape | Line | { typeName: string }): string {

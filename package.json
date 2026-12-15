@@ -8,6 +8,7 @@
     "build": "tsc",
     "cli": "ts-node src/cli/Repl.ts",
     "start": "node dist/cli/Repl.js",
+    "test:shape-box": "ts-node --project tsconfig.tests.json tests/shape-box.test.ts",
     "metrics": "powershell -File scripts/metrics.ps1"
   },
   "devDependencies": {

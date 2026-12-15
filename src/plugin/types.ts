@@ -22,6 +22,8 @@ export interface ShapeProvider {
   ): Shape | null;
   /** Optional success line after create; default is `<type>#<id> created`. */
   formatCreated?(shape: Shape, containerId?: string): string;
+  /** Optional container move/undo line. dx/dy are the delta applied by this call. */
+  formatMoved?(shape: Shape, dx: number, dy: number, undo: boolean): string;
 }
 
 /**
