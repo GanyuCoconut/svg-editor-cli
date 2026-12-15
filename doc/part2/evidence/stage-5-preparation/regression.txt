@@ -1,0 +1,18 @@
+
+added 28 packages in 1s
+cli-1 / final
+cli-1 / default
+cli-1 / disabled
+cli-flowchart-a / final
+cli-flowchart-a / default
+cli-flowchart-a / disabled
+cli-shapes / final
+cli-shapes / default
+cli-shapes / disabled
+cli-errors / final
+cli-errors / default
+cli-errors / disabled
+cli-group-undo / final
+cli-group-undo / default
+cli-group-undo / disabled
+All modes match final. Known issue: group undo loses member IDs.

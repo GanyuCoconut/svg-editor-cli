@@ -1,0 +1,46 @@
+{
+  "scope": "framework-only",
+  "commit": "d2527f4cae132bf961c7b078416bc8a6aa5c434c",
+  "worktreeStatus": " M package.json\n?? scripts/verify-framework.cjs\n?? tests/verification.test.cjs\n",
+  "passed": true,
+  "realPluginAcceptance": "pending",
+  "releaseReady": false,
+  "steps": [
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "verification-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "contracts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "metrics",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

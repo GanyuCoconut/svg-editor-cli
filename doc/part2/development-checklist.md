@@ -8,7 +8,7 @@
 | 2 | 自动化作业一完整回归 | 阶段 1 | 已完成，见 [stage-2-report.md](stage-2-report.md) |
 | 3 | 契约核验和扩展点清单 | 基线回归工具 | 已完成，见 [stage-3-report.md](stage-3-report.md) |
 | 4 | 双版本 Metrics 与首次报告 | 可解析的 Git 版本 | 已完成，见 [stage-4-report.md](stage-4-report.md) |
-| 5 | 真实插件集成复验 | 第 3—5 人对应插件逐个可用 | 待协作 |
+| 5 | 真实插件集成复验 | 第 3—5 人对应插件逐个可用 | 准备完成，真实插件待验收，见 [第五阶段准备](stage-5-preparation.md) |
 | 6 | 最终证据、统计和 p2 | CLI 成果齐备，第 6 人协调 | 待收尾 |
 
 每阶段在 `part2/framework-guard` 提交并 push，报告该阶段结果后再确认下一阶段安排。

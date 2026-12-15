@@ -11,7 +11,9 @@
     "metrics": "node scripts/metrics.cjs",
     "test:regression": "node --test scripts/regression.test.cjs && node scripts/regression.cjs",
     "test:contracts": "npm run build && node --test tests/framework-contracts.test.cjs",
-    "test:metrics": "node --test tests/metrics.test.cjs"
+    "test:metrics": "node --test tests/metrics.test.cjs",
+    "verify:framework": "node scripts/verify-framework.cjs",
+    "test:verification": "node --test tests/verification.test.cjs"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

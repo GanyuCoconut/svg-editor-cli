@@ -140,3 +140,7 @@ Part 3 维护 stats、dir、目录适配器及其测试。Part 4 维护 box 业�
 ## Metrics
 
 统计工具与口径见 [Metrics 说明](../docs/metrics/README.md)，当前固定提交的结果见 [生成报告](../docs/metrics/summary.md)。使用 `npm run metrics -- --from final --to HEAD` 生成阶段统计，最终以团队确认的 p2 为目标重跑。数值由 Git 历史和 TypeScript AST 自动生成，VS Code 仓库单独列出。
+
+## 集成准备
+
+第五阶段的成员依赖、待验收组合及证据流程见 [集成准备清单](part2/stage-5-preparation.md)。使用 `npm run verify:framework` 统一运行框架检查，真实插件验收状态另行记录。
