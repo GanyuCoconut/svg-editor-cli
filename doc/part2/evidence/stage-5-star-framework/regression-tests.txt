@@ -1,0 +1,13 @@
+✔ reject one added byte in stdout (2.9518ms)
+✔ reject one added byte in stderr (0.4507ms)
+✔ reject one added byte in demo.svg (0.3218ms)
+✔ reject unexpected errors even if all CLIs exit successfully (0.7438ms)
+✔ help syntax is not a prompt (0.2095ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.9481

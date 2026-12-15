@@ -1,0 +1,137 @@
+
+> svg-editor-cli@0.1.0 verify:box-star
+> npm run verify:box && npm run test:part5 && npm run test:integration:box-star
+
+
+> svg-editor-cli@0.1.0 verify:box
+> npm run verify:framework && npm run test:shape-box && npm run test:integration:box
+
+
+> svg-editor-cli@0.1.0 verify:framework
+> node scripts/verify-framework.cjs
+
+Evidence directory: C:\Users\86180\AppData\Local\Temp\svg-framework-21096-1797320227055
+{
+  "scope": "framework-only",
+  "commit": "56a7fc8a8af71eb12d13f25fb037ca638da9ce94",
+  "worktreeStatus": "?? doc/part2/evidence/stage-5-star-verification.txt\n",
+  "passed": true,
+  "realPluginAcceptance": "pending",
+  "releaseReady": false,
+  "steps": [
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "verification-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "contracts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "metrics",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}
+
+> svg-editor-cli@0.1.0 test:shape-box
+> ts-node --project tsconfig.tests.json tests/shape-box.test.ts
+
+shape-box tests passed
+
+> svg-editor-cli@0.1.0 test:integration:box
+> npm run build && node --test tests/box-integration.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ assignment version B produces equivalent code/config output and SVG (14.8651ms)
+✔ last derived child ID collision leaves no partial registration and preserves redo (0.7809ms)
+✔ malformed read preserves current document and history (4.7274ms)
+✔ disabled box degrades saved composite into an ordinary group (1.0837ms)
+✔ real ts-node CLI config entry replays version B through both plugin paths (2484.251ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2639.9961
+
+> svg-editor-cli@0.1.0 test:part5
+> npm run build && node -r ts-node/register --test tests/part5-loader.test.cjs tests/part5-star.test.cjs && node scripts/verify-part5.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ invalid JSON or entry rejects the entire config before loading any plugin (19.4708ms)
+✔ relative TS directory, installed package, options, order and disabled entries (50.5677ms)
+✔ missing module, no default, evaluation and dependency failures are distinct (19.0638ms)
+✔ manifest mismatch rolls back all categories, keeps prior plugins and continues (12.8612ms)
+✔ activation exception rolls back all categories, keeps prior plugins and continues (12.6458ms)
+✔ duplicate registration rolls back all categories, keeps prior plugins and continues (18.1072ms)
+✔ code and config select the same modules, order, manifests and options before activation (105.3536ms)
+✔ standalone decorator compares content and survives a change of label text (1.3063ms)
+✔ new nodes, save, edit, undo to checkpoint, redo and same-path save (6.5831ms)
+✔ a failed save or read keeps the previous checkpoint, read and init replace it (6.6615ms)
+✔ reordering, reparenting, removal, no-op edits and canvas size (3.3685ms)
+✔ decorators are per activation, labels concatenate in registration order (4.1089ms)
+✔ a plugin command named save does not record a built-in save checkpoint (1.2565ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1648.0818
+PASS cli-1  final = A = B  1260 bytes  65502214b0a4ea876fd1b25e7513517309bfbbf1c1135dc632cd23ef0786f023
+PASS cli-star  A = B  1250 bytes  6bb0ac8a36b22719b38836148aab9cb1f1743523e8b71f93cf3bd26bfb8dfdc9
+
+> svg-editor-cli@0.1.0 test:integration:box-star
+> npm run build && node --test tests/box-star-integration.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ box and star labels compose in order, save preserves type and clears stars (9.2298ms)
+✔ box fill and move propagate dirty state and undo restores checkpoint (3.331ms)
+✔ failed box read/save preserves dirty snapshot and undo history (7.4225ms)
+✔ box/star sessions have independent saved checkpoints (4.2981ms)
+✔ real CLI code/config assembly gives identical box/star output and saved bytes (5075.8988ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5230.7926

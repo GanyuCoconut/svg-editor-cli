@@ -1,0 +1,4257 @@
+{
+  "schemaVersion": 1,
+  "typescript": "5.9.3",
+  "method": {
+    "physicalLines": "LF/CRLF/CR, include blank and comment lines, no extra EOF line",
+    "complexity": "base 1 per module and function with body, plus if/loops/catch/case/ternary/&&/||/??; nested functions separate"
+  },
+  "scope": "tracked CLI runtime source under src; excludes declarations, tests, dependencies and build outputs",
+  "from": {
+    "requested": "final",
+    "commit": "3022ed3dafbfd416a84e47ddff42804790a8f248",
+    "totals": {
+      "kernel": {
+        "files": 32,
+        "lines": 2203,
+        "nonblank": 1991,
+        "complexity": 519
+      },
+      "assembly": {
+        "files": 1,
+        "lines": 39,
+        "nonblank": 33,
+        "complexity": 8
+      },
+      "plugin": {
+        "files": 0,
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    }
+  },
+  "to": {
+    "requested": "HEAD",
+    "commit": "56a7fc8a8af71eb12d13f25fb037ca638da9ce94",
+    "totals": {
+      "kernel": {
+        "files": 37,
+        "lines": 2740,
+        "nonblank": 2471,
+        "complexity": 635
+      },
+      "assembly": {
+        "files": 6,
+        "lines": 346,
+        "nonblank": 314,
+        "complexity": 77
+      },
+      "plugin": {
+        "files": 8,
+        "lines": 451,
+        "nonblank": 406,
+        "complexity": 125
+      }
+    }
+  },
+  "delta": {
+    "kernel": {
+      "files": 5,
+      "lines": 537,
+      "nonblank": 480,
+      "complexity": 116
+    },
+    "assembly": {
+      "files": 5,
+      "lines": 307,
+      "nonblank": 281,
+      "complexity": 69
+    },
+    "plugin": {
+      "files": 8,
+      "lines": 451,
+      "nonblank": 406,
+      "complexity": 125
+    }
+  },
+  "files": [
+    {
+      "path": "src/cli/LineParser.ts",
+      "category": "kernel",
+      "responsibility": "命令行输入与解析 · tokenize, extractInClause",
+      "status": "unchanged",
+      "before": {
+        "path": "src/cli/LineParser.ts",
+        "category": "kernel",
+        "blob": "75e631f6fab3ecc5329ceae87f86e817cd3c15df",
+        "lines": 41,
+        "nonblank": 40,
+        "complexity": 16,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "tokenize",
+            "line": 2,
+            "complexity": 12
+          },
+          {
+            "name": "extractInClause",
+            "line": 29,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令行输入与解析 · tokenize, extractInClause"
+      },
+      "after": {
+        "path": "src/cli/LineParser.ts",
+        "category": "kernel",
+        "blob": "75e631f6fab3ecc5329ceae87f86e817cd3c15df",
+        "lines": 41,
+        "nonblank": 40,
+        "complexity": 16,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "tokenize",
+            "line": 2,
+            "complexity": 12
+          },
+          {
+            "name": "extractInClause",
+            "line": 29,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令行输入与解析 · tokenize, extractInClause"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/cli/Repl.ts",
+      "category": "assembly",
+      "responsibility": "命令行输入与解析 · parseArgs, main",
+      "status": "modified",
+      "before": {
+        "path": "src/cli/Repl.ts",
+        "category": "assembly",
+        "blob": "c1b0cb61afce537a6b57ae2d5bc1220122b7e23a",
+        "lines": 39,
+        "nonblank": 33,
+        "complexity": 8,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "main",
+            "line": 5,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@19:17>",
+            "line": 19,
+            "complexity": 5
+          },
+          {
+            "name": "<anonymous@34:18>",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令行输入与解析 · main"
+      },
+      "after": {
+        "path": "src/cli/Repl.ts",
+        "category": "assembly",
+        "blob": "ea82c3780e4d30aa670f8007009b701a1c07cb34",
+        "lines": 55,
+        "nonblank": 48,
+        "complexity": 14,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "parseArgs",
+            "line": 4,
+            "complexity": 6
+          },
+          {
+            "name": "main",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@35:17>",
+            "line": 35,
+            "complexity": 5
+          },
+          {
+            "name": "<anonymous@50:18>",
+            "line": 50,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令行输入与解析 · parseArgs, main"
+      },
+      "delta": {
+        "lines": 16,
+        "nonblank": 15,
+        "complexity": 6
+      }
+    },
+    {
+      "path": "src/commands/AddToCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · AddToCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/AddToCommand.ts",
+        "category": "kernel",
+        "blob": "ae17204fb52f6b8ce7167ae09e3b00b366383622",
+        "lines": 56,
+        "nonblank": 51,
+        "complexity": 14,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 21,
+            "complexity": 9
+          },
+          {
+            "name": "undo",
+            "line": 51,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · AddToCommand"
+      },
+      "after": {
+        "path": "src/commands/AddToCommand.ts",
+        "category": "kernel",
+        "blob": "ae17204fb52f6b8ce7167ae09e3b00b366383622",
+        "lines": 56,
+        "nonblank": 51,
+        "complexity": 14,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 21,
+            "complexity": 9
+          },
+          {
+            "name": "undo",
+            "line": 51,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · AddToCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/CanvasCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · CanvasCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/CanvasCommand.ts",
+        "category": "kernel",
+        "blob": "826db7467bf493665e10b5ab6fa45e88cf2d54c9",
+        "lines": 37,
+        "nonblank": 32,
+        "complexity": 7,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 13,
+            "complexity": 2
+          },
+          {
+            "name": "execute",
+            "line": 21,
+            "complexity": 3
+          },
+          {
+            "name": "undo",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · CanvasCommand"
+      },
+      "after": {
+        "path": "src/commands/CanvasCommand.ts",
+        "category": "kernel",
+        "blob": "826db7467bf493665e10b5ab6fa45e88cf2d54c9",
+        "lines": 37,
+        "nonblank": 32,
+        "complexity": 7,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 13,
+            "complexity": 2
+          },
+          {
+            "name": "execute",
+            "line": 21,
+            "complexity": 3
+          },
+          {
+            "name": "undo",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · CanvasCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/CommandRegistry.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · CommandRegistry",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/CommandRegistry.ts",
+        "category": "kernel",
+        "blob": "c7c08a1e32002b3c8681e3622449dca2990128c1",
+        "lines": 168,
+        "nonblank": 160,
+        "complexity": 50,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "dispatch",
+            "line": 29,
+            "complexity": 11
+          },
+          {
+            "name": "build",
+            "line": 66,
+            "complexity": 28
+          },
+          {
+            "name": "buildCreate",
+            "line": 131,
+            "complexity": 9
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · CommandRegistry"
+      },
+      "after": {
+        "path": "src/commands/CommandRegistry.ts",
+        "category": "kernel",
+        "blob": "09d081b2bcb94da91b293663fa4baa94fc4ab65c",
+        "lines": 209,
+        "nonblank": 200,
+        "complexity": 55,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 25,
+            "complexity": 1
+          },
+          {
+            "name": "dispatch",
+            "line": 27,
+            "complexity": 15
+          },
+          {
+            "name": "build",
+            "line": 79,
+            "complexity": 28
+          },
+          {
+            "name": "buildCreate",
+            "line": 149,
+            "complexity": 10
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · CommandRegistry"
+      },
+      "delta": {
+        "lines": 41,
+        "nonblank": 40,
+        "complexity": 5
+      }
+    },
+    {
+      "path": "src/commands/CreateCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · CreateCommand",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/CreateCommand.ts",
+        "category": "kernel",
+        "blob": "1891bf5e635e10d257fc189dabfde9dbd5b3c375",
+        "lines": 61,
+        "nonblank": 56,
+        "complexity": 10,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 12,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 22,
+            "complexity": 6
+          },
+          {
+            "name": "undo",
+            "line": 51,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · CreateCommand"
+      },
+      "after": {
+        "path": "src/commands/CreateCommand.ts",
+        "category": "kernel",
+        "blob": "0685da2408af2aa8f264b51596d9bb717c9f658f",
+        "lines": 78,
+        "nonblank": 73,
+        "complexity": 15,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 12,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 23,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@47:21>",
+            "line": 47,
+            "complexity": 4
+          },
+          {
+            "name": "undo",
+            "line": 68,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · CreateCommand"
+      },
+      "delta": {
+        "lines": 17,
+        "nonblank": 17,
+        "complexity": 5
+      }
+    },
+    {
+      "path": "src/commands/DeleteCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · DeleteCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/DeleteCommand.ts",
+        "category": "kernel",
+        "blob": "c767c4d2c19640444050a4098f9e154801ac00f3",
+        "lines": 43,
+        "nonblank": 38,
+        "complexity": 8,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 20,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 34,
+            "complexity": 4
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · DeleteCommand"
+      },
+      "after": {
+        "path": "src/commands/DeleteCommand.ts",
+        "category": "kernel",
+        "blob": "c767c4d2c19640444050a4098f9e154801ac00f3",
+        "lines": 43,
+        "nonblank": 38,
+        "complexity": 8,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 20,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 34,
+            "complexity": 4
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · DeleteCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/EditorContext.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · EditorContext",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/EditorContext.ts",
+        "category": "kernel",
+        "blob": "6dba4d68c7d2903013dee0a056248b0aa3c2d69c",
+        "lines": 17,
+        "nonblank": 15,
+        "complexity": 3,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "requireDocument",
+            "line": 11,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · EditorContext"
+      },
+      "after": {
+        "path": "src/commands/EditorContext.ts",
+        "category": "kernel",
+        "blob": "41b05751146c0dd3a04575a6ef7dd2b98588de82",
+        "lines": 24,
+        "nonblank": 21,
+        "complexity": 4,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 13,
+            "complexity": 1
+          },
+          {
+            "name": "requireDocument",
+            "line": 18,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · EditorContext"
+      },
+      "delta": {
+        "lines": 7,
+        "nonblank": 6,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/commands/GroupCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · MemberSnap, GroupCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/GroupCommand.ts",
+        "category": "kernel",
+        "blob": "2e18a3bf4b57d15f6831e8486ec044079ebf075f",
+        "lines": 92,
+        "nonblank": 81,
+        "complexity": 19,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 28,
+            "complexity": 12
+          },
+          {
+            "name": "undo",
+            "line": 78,
+            "complexity": 4
+          },
+          {
+            "name": "<anonymous@84:42>",
+            "line": 84,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · MemberSnap, GroupCommand"
+      },
+      "after": {
+        "path": "src/commands/GroupCommand.ts",
+        "category": "kernel",
+        "blob": "2e18a3bf4b57d15f6831e8486ec044079ebf075f",
+        "lines": 92,
+        "nonblank": 81,
+        "complexity": 19,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 28,
+            "complexity": 12
+          },
+          {
+            "name": "undo",
+            "line": 78,
+            "complexity": 4
+          },
+          {
+            "name": "<anonymous@84:42>",
+            "line": 84,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · MemberSnap, GroupCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/History.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · History",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/History.ts",
+        "category": "kernel",
+        "blob": "f3ece0bdcbaabb42cd454a021cb01577732545e1",
+        "lines": 54,
+        "nonblank": 47,
+        "complexity": 12,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "lockAfterIo",
+            "line": 8,
+            "complexity": 1
+          },
+          {
+            "name": "unlock",
+            "line": 14,
+            "complexity": 1
+          },
+          {
+            "name": "isLocked",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "pushExecuted",
+            "line": 22,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 29,
+            "complexity": 3
+          },
+          {
+            "name": "redo",
+            "line": 42,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · History"
+      },
+      "after": {
+        "path": "src/commands/History.ts",
+        "category": "kernel",
+        "blob": "5145265dc4e331a4cc4f217f6cfa09624dd51edd",
+        "lines": 54,
+        "nonblank": 47,
+        "complexity": 12,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "lockAfterIo",
+            "line": 8,
+            "complexity": 1
+          },
+          {
+            "name": "unlock",
+            "line": 14,
+            "complexity": 1
+          },
+          {
+            "name": "isLocked",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "pushExecuted",
+            "line": 22,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 29,
+            "complexity": 3
+          },
+          {
+            "name": "redo",
+            "line": 42,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · History"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/ICommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · ICommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/ICommand.ts",
+        "category": "kernel",
+        "blob": "de7ae4e34f1eee26d6981dc75216af1fa5632c98",
+        "lines": 14,
+        "nonblank": 13,
+        "complexity": 1,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ICommand"
+      },
+      "after": {
+        "path": "src/commands/ICommand.ts",
+        "category": "kernel",
+        "blob": "de7ae4e34f1eee26d6981dc75216af1fa5632c98",
+        "lines": 14,
+        "nonblank": 13,
+        "complexity": 1,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ICommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/InitCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · InitCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/InitCommand.ts",
+        "category": "kernel",
+        "blob": "c6462d1326242fb10a696a8854e4b6519af66039",
+        "lines": 25,
+        "nonblank": 21,
+        "complexity": 4,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 10,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "undo",
+            "line": 22,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · InitCommand"
+      },
+      "after": {
+        "path": "src/commands/InitCommand.ts",
+        "category": "kernel",
+        "blob": "c6462d1326242fb10a696a8854e4b6519af66039",
+        "lines": 25,
+        "nonblank": 21,
+        "complexity": 4,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 10,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "undo",
+            "line": 22,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · InitCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/MoveCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · MoveCommand",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/MoveCommand.ts",
+        "category": "kernel",
+        "blob": "1d08d117c8708016401e0ed5b35668d6fa99c0e3",
+        "lines": 56,
+        "nonblank": 50,
+        "complexity": 15,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 23,
+            "complexity": 3
+          },
+          {
+            "name": "undo",
+            "line": 37,
+            "complexity": 4
+          },
+          {
+            "name": "positionOf",
+            "line": 48,
+            "complexity": 6
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · MoveCommand"
+      },
+      "after": {
+        "path": "src/commands/MoveCommand.ts",
+        "category": "kernel",
+        "blob": "3cce80ada1bcab3f7b7434a1a6ea6fc17138e2da",
+        "lines": 73,
+        "nonblank": 66,
+        "complexity": 19,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 23,
+            "complexity": 4
+          },
+          {
+            "name": "undo",
+            "line": 39,
+            "complexity": 5
+          },
+          {
+            "name": "formatProviderMove",
+            "line": 52,
+            "complexity": 2
+          },
+          {
+            "name": "positionOf",
+            "line": 65,
+            "complexity": 6
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · MoveCommand"
+      },
+      "delta": {
+        "lines": 17,
+        "nonblank": 16,
+        "complexity": 4
+      }
+    },
+    {
+      "path": "src/commands/ReadCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · ReadCommand",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/ReadCommand.ts",
+        "category": "kernel",
+        "blob": "70e4bf0380d6fc06d540df4f2c6770dbf1f14787",
+        "lines": 37,
+        "nonblank": 33,
+        "complexity": 5,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 16,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ReadCommand"
+      },
+      "after": {
+        "path": "src/commands/ReadCommand.ts",
+        "category": "kernel",
+        "blob": "774ddc8b94c30a2884f669ee4c4cff0a1e7173f8",
+        "lines": 37,
+        "nonblank": 33,
+        "complexity": 5,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 16,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ReadCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/SaveCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · SaveCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/SaveCommand.ts",
+        "category": "kernel",
+        "blob": "cb32041923ab79d7fc077da8d765fc43dc566d20",
+        "lines": 36,
+        "nonblank": 32,
+        "complexity": 7,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 16,
+            "complexity": 4
+          },
+          {
+            "name": "undo",
+            "line": 33,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · SaveCommand"
+      },
+      "after": {
+        "path": "src/commands/SaveCommand.ts",
+        "category": "kernel",
+        "blob": "cb32041923ab79d7fc077da8d765fc43dc566d20",
+        "lines": 36,
+        "nonblank": 32,
+        "complexity": 7,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 16,
+            "complexity": 4
+          },
+          {
+            "name": "undo",
+            "line": 33,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · SaveCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/ScaleCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · ScaleCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/ScaleCommand.ts",
+        "category": "kernel",
+        "blob": "3b9d67a73bc7df4eb6b68f1b790e9116487c32e1",
+        "lines": 38,
+        "nonblank": 33,
+        "complexity": 8,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 17,
+            "complexity": 3
+          },
+          {
+            "name": "undo",
+            "line": 31,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ScaleCommand"
+      },
+      "after": {
+        "path": "src/commands/ScaleCommand.ts",
+        "category": "kernel",
+        "blob": "3b9d67a73bc7df4eb6b68f1b790e9116487c32e1",
+        "lines": 38,
+        "nonblank": 33,
+        "complexity": 8,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 17,
+            "complexity": 3
+          },
+          {
+            "name": "undo",
+            "line": 31,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ScaleCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/commands/SetCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · SetCommand",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/SetCommand.ts",
+        "category": "kernel",
+        "blob": "71c0b7bd3a2b2325af8de75cdf529ff78c71a294",
+        "lines": 60,
+        "nonblank": 54,
+        "complexity": 13,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 29,
+            "complexity": 5
+          },
+          {
+            "name": "undo",
+            "line": 46,
+            "complexity": 6
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · SetCommand"
+      },
+      "after": {
+        "path": "src/commands/SetCommand.ts",
+        "category": "kernel",
+        "blob": "90cc2ce585cc956617c28903b10cd2e3f4604931",
+        "lines": 113,
+        "nonblank": 102,
+        "complexity": 23,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 32,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 39,
+            "complexity": 4
+          },
+          {
+            "name": "applySet",
+            "line": 58,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@63:15>",
+            "line": 63,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@68:16>",
+            "line": 68,
+            "complexity": 1
+          },
+          {
+            "name": "undo",
+            "line": 96,
+            "complexity": 8
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · SetCommand"
+      },
+      "delta": {
+        "lines": 53,
+        "nonblank": 48,
+        "complexity": 10
+      }
+    },
+    {
+      "path": "src/commands/UngroupCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · UngroupCommand",
+      "status": "modified",
+      "before": {
+        "path": "src/commands/UngroupCommand.ts",
+        "category": "kernel",
+        "blob": "005c6aa05cffc037201b4de6470a0bb814ffc7df",
+        "lines": 66,
+        "nonblank": 60,
+        "complexity": 12,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 21,
+            "complexity": 6
+          },
+          {
+            "name": "undo",
+            "line": 54,
+            "complexity": 4
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · UngroupCommand"
+      },
+      "after": {
+        "path": "src/commands/UngroupCommand.ts",
+        "category": "kernel",
+        "blob": "068c26764657f4c7eeb916fea3addd3cc2bc227e",
+        "lines": 69,
+        "nonblank": 63,
+        "complexity": 13,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 21,
+            "complexity": 7
+          },
+          {
+            "name": "undo",
+            "line": 57,
+            "complexity": 4
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · UngroupCommand"
+      },
+      "delta": {
+        "lines": 3,
+        "nonblank": 3,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/commands/ZOrderCommand.ts",
+      "category": "kernel",
+      "responsibility": "命令分发、执行与历史 · ZOrderCommand",
+      "status": "unchanged",
+      "before": {
+        "path": "src/commands/ZOrderCommand.ts",
+        "category": "kernel",
+        "blob": "302a4144896eb4bdaac97fd58b23ba876a4a7b72",
+        "lines": 50,
+        "nonblank": 45,
+        "complexity": 10,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 15,
+            "complexity": 2
+          },
+          {
+            "name": "execute",
+            "line": 23,
+            "complexity": 4
+          },
+          {
+            "name": "undo",
+            "line": 44,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ZOrderCommand"
+      },
+      "after": {
+        "path": "src/commands/ZOrderCommand.ts",
+        "category": "kernel",
+        "blob": "302a4144896eb4bdaac97fd58b23ba876a4a7b72",
+        "lines": 50,
+        "nonblank": 45,
+        "complexity": 10,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 15,
+            "complexity": 2
+          },
+          {
+            "name": "execute",
+            "line": 23,
+            "complexity": 4
+          },
+          {
+            "name": "undo",
+            "line": 44,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "命令分发、执行与历史 · ZOrderCommand"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/factory/ShapeFactory.ts",
+      "category": "kernel",
+      "responsibility": "按注册类型创建图形 · CreateParams, ShapeFactory",
+      "status": "modified",
+      "before": {
+        "path": "src/factory/ShapeFactory.ts",
+        "category": "kernel",
+        "blob": "8a1257cffbeb0827b12cb3815ce1383b6dc26ed4",
+        "lines": 82,
+        "nonblank": 79,
+        "complexity": 11,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "create",
+            "line": 21,
+            "complexity": 8
+          },
+          {
+            "name": "requireNums",
+            "line": 77,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "按注册类型创建图形 · CreateParams, ShapeFactory"
+      },
+      "after": {
+        "path": "src/factory/ShapeFactory.ts",
+        "category": "kernel",
+        "blob": "0d25b5e3e49dfde41af87cfeba04e21481262622",
+        "lines": 29,
+        "nonblank": 26,
+        "complexity": 4,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "create",
+            "line": 20,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "按注册类型创建图形 · CreateParams, ShapeFactory"
+      },
+      "delta": {
+        "lines": -53,
+        "nonblank": -53,
+        "complexity": -7
+      }
+    },
+    {
+      "path": "src/host/ConfigPluginLoader.ts",
+      "category": "assembly",
+      "responsibility": "宿主装配及配置加载 · validEntry, message, activateConfiguredPlugin, ConfigPluginLoader",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/host/ConfigPluginLoader.ts",
+        "category": "assembly",
+        "blob": "504f16df76f1604baf00ab3b9d5d855b81e48247",
+        "lines": 151,
+        "nonblank": 141,
+        "complexity": 42,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "validEntry",
+            "line": 12,
+            "complexity": 8
+          },
+          {
+            "name": "message",
+            "line": 24,
+            "complexity": 2
+          },
+          {
+            "name": "activateConfiguredPlugin",
+            "line": 29,
+            "complexity": 5
+          },
+          {
+            "name": "constructor",
+            "line": 54,
+            "complexity": 1
+          },
+          {
+            "name": "loadFromFile",
+            "line": 60,
+            "complexity": 6
+          },
+          {
+            "name": "loadOne",
+            "line": 78,
+            "complexity": 8
+          },
+          {
+            "name": "resolveModule",
+            "line": 119,
+            "complexity": 3
+          },
+          {
+            "name": "readContributes",
+            "line": 126,
+            "complexity": 8
+          }
+        ],
+        "responsibility": "宿主装配及配置加载 · validEntry, message, activateConfiguredPlugin, ConfigPluginLoader"
+      },
+      "delta": {
+        "lines": 151,
+        "nonblank": 141,
+        "complexity": 42
+      }
+    },
+    {
+      "path": "src/host/assembleCodePlugins.example.ts",
+      "category": "assembly",
+      "responsibility": "宿主装配及配置加载",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/host/assembleCodePlugins.example.ts",
+        "category": "assembly",
+        "blob": "26bf6d93951a79b5f6b6c0a9d5a549bd10b935cc",
+        "lines": 17,
+        "nonblank": 17,
+        "complexity": 1,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "宿主装配及配置加载"
+      },
+      "delta": {
+        "lines": 17,
+        "nonblank": 17,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/host/assembleCodePlugins.ts",
+      "category": "assembly",
+      "responsibility": "宿主装配及配置加载 · star, boxStar, all",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/host/assembleCodePlugins.ts",
+        "category": "assembly",
+        "blob": "fa5cdbbcd5a75cb3b109ea91d759a9840253a621",
+        "lines": 38,
+        "nonblank": 34,
+        "complexity": 5,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "star",
+            "line": 3,
+            "complexity": 1
+          },
+          {
+            "name": "boxStar",
+            "line": 8,
+            "complexity": 1
+          },
+          {
+            "name": "all",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@34:12>",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "宿主装配及配置加载 · star, boxStar, all"
+      },
+      "delta": {
+        "lines": 38,
+        "nonblank": 34,
+        "complexity": 5
+      }
+    },
+    {
+      "path": "src/host/assembleDefaults.ts",
+      "category": "assembly",
+      "responsibility": "宿主装配及配置加载 · assembleDefaults",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/host/assembleDefaults.ts",
+        "category": "assembly",
+        "blob": "d687c6a6f96980da178b566d728ab1561a10c755",
+        "lines": 16,
+        "nonblank": 15,
+        "complexity": 2,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "assembleDefaults",
+            "line": 9,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "宿主装配及配置加载 · assembleDefaults"
+      },
+      "delta": {
+        "lines": 16,
+        "nonblank": 15,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/host/createApp.ts",
+      "category": "assembly",
+      "responsibility": "宿主装配及配置加载 · CodePlugin, AppOptions, App, SessionCommands, createApp",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/host/createApp.ts",
+        "category": "assembly",
+        "blob": "68d1d42011e137d2fd3bb0ff97d61033252eb47d",
+        "lines": 69,
+        "nonblank": 59,
+        "complexity": 13,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 33,
+            "complexity": 1
+          },
+          {
+            "name": "dispatch",
+            "line": 37,
+            "complexity": 5
+          },
+          {
+            "name": "createApp",
+            "line": 50,
+            "complexity": 6
+          }
+        ],
+        "responsibility": "宿主装配及配置加载 · CodePlugin, AppOptions, App, SessionCommands, createApp"
+      },
+      "delta": {
+        "lines": 69,
+        "nonblank": 59,
+        "complexity": 13
+      }
+    },
+    {
+      "path": "src/io/SvgReader.ts",
+      "category": "kernel",
+      "responsibility": "SVG 读写 · ReadResult, SvgReader",
+      "status": "modified",
+      "before": {
+        "path": "src/io/SvgReader.ts",
+        "category": "kernel",
+        "blob": "20a947f2785afa6a47fd97a328b0677b74449016",
+        "lines": 146,
+        "nonblank": 137,
+        "complexity": 32,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "read",
+            "line": 20,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@30:35>",
+            "line": 30,
+            "complexity": 1
+          },
+          {
+            "name": "parseOrderedNode",
+            "line": 52,
+            "complexity": 17
+          },
+          {
+            "name": "<anonymous@53:40>",
+            "line": 53,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@112:40>",
+            "line": 112,
+            "complexity": 1
+          },
+          {
+            "name": "num",
+            "line": 140,
+            "complexity": 2
+          },
+          {
+            "name": "optNum",
+            "line": 144,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "SVG 读写 · ReadResult, SvgReader, num, optNum"
+      },
+      "after": {
+        "path": "src/io/SvgReader.ts",
+        "category": "kernel",
+        "blob": "41c805a28b3210215eb3fb234f97e285069d5369",
+        "lines": 100,
+        "nonblank": 90,
+        "complexity": 30,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "read",
+            "line": 18,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@28:35>",
+            "line": 28,
+            "complexity": 1
+          },
+          {
+            "name": "parseOrderedNode",
+            "line": 50,
+            "complexity": 17
+          },
+          {
+            "name": "<anonymous@51:40>",
+            "line": 51,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@82:29>",
+            "line": 82,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@83:29>",
+            "line": 83,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "SVG 读写 · ReadResult, SvgReader"
+      },
+      "delta": {
+        "lines": -46,
+        "nonblank": -47,
+        "complexity": -2
+      }
+    },
+    {
+      "path": "src/io/SvgWriter.ts",
+      "category": "kernel",
+      "responsibility": "SVG 读写 · SvgWriter",
+      "status": "modified",
+      "before": {
+        "path": "src/io/SvgWriter.ts",
+        "category": "kernel",
+        "blob": "8c29c07ba0a632c7deb34133a037f25ca572d02a",
+        "lines": 77,
+        "nonblank": 73,
+        "complexity": 17,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "write",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@15:12>",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "renderShape",
+            "line": 26,
+            "complexity": 9
+          },
+          {
+            "name": "<anonymous@31:14>",
+            "line": 31,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@54:14>",
+            "line": 54,
+            "complexity": 1
+          },
+          {
+            "name": "attrs",
+            "line": 61,
+            "complexity": 2
+          },
+          {
+            "name": "esc",
+            "line": 70,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "SVG 读写 · SvgWriter"
+      },
+      "after": {
+        "path": "src/io/SvgWriter.ts",
+        "category": "kernel",
+        "blob": "122c187696aa4b835dd5d50bc33db1f3fc7d9b19",
+        "lines": 79,
+        "nonblank": 75,
+        "complexity": 18,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "write",
+            "line": 11,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@15:12>",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "renderShape",
+            "line": 26,
+            "complexity": 10
+          },
+          {
+            "name": "<anonymous@33:14>",
+            "line": 33,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@56:14>",
+            "line": 56,
+            "complexity": 1
+          },
+          {
+            "name": "attrs",
+            "line": 63,
+            "complexity": 2
+          },
+          {
+            "name": "esc",
+            "line": 72,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "SVG 读写 · SvgWriter"
+      },
+      "delta": {
+        "lines": 2,
+        "nonblank": 2,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/model/Circle.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Circle",
+      "status": "unchanged",
+      "before": {
+        "path": "src/model/Circle.ts",
+        "category": "kernel",
+        "blob": "d5b7570c674688f911f1cc80f3fbeb0758db68da",
+        "lines": 103,
+        "nonblank": 93,
+        "complexity": 27,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 20,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 25,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 31,
+            "complexity": 7
+          },
+          {
+            "name": "setAttr",
+            "line": 50,
+            "complexity": 7
+          },
+          {
+            "name": "listAttrs",
+            "line": 75,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 83,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 95,
+            "complexity": 2
+          },
+          {
+            "name": "positionSummary",
+            "line": 100,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Circle"
+      },
+      "after": {
+        "path": "src/model/Circle.ts",
+        "category": "kernel",
+        "blob": "d5b7570c674688f911f1cc80f3fbeb0758db68da",
+        "lines": 103,
+        "nonblank": 93,
+        "complexity": 27,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 20,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 25,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 31,
+            "complexity": 7
+          },
+          {
+            "name": "setAttr",
+            "line": 50,
+            "complexity": 7
+          },
+          {
+            "name": "listAttrs",
+            "line": 75,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 83,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 95,
+            "complexity": 2
+          },
+          {
+            "name": "positionSummary",
+            "line": 100,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Circle"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/model/Document.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Document",
+      "status": "unchanged",
+      "before": {
+        "path": "src/model/Document.ts",
+        "category": "kernel",
+        "blob": "5c5ef98ab76a572f625d1bad61f9eaab0572a872",
+        "lines": 132,
+        "nonblank": 113,
+        "complexity": 32,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 13,
+            "complexity": 1
+          },
+          {
+            "name": "getWidth",
+            "line": 17,
+            "complexity": 1
+          },
+          {
+            "name": "getHeight",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "setSize",
+            "line": 25,
+            "complexity": 1
+          },
+          {
+            "name": "getFilePath",
+            "line": 30,
+            "complexity": 1
+          },
+          {
+            "name": "setFilePath",
+            "line": 34,
+            "complexity": 1
+          },
+          {
+            "name": "getRoot",
+            "line": 38,
+            "complexity": 1
+          },
+          {
+            "name": "countElements",
+            "line": 42,
+            "complexity": 1
+          },
+          {
+            "name": "hasId",
+            "line": 46,
+            "complexity": 1
+          },
+          {
+            "name": "getShape",
+            "line": 50,
+            "complexity": 1
+          },
+          {
+            "name": "register",
+            "line": 54,
+            "complexity": 2
+          },
+          {
+            "name": "unregister",
+            "line": 62,
+            "complexity": 3
+          },
+          {
+            "name": "unregisterOne",
+            "line": 72,
+            "complexity": 1
+          },
+          {
+            "name": "registerTree",
+            "line": 77,
+            "complexity": 3
+          },
+          {
+            "name": "addToContainer",
+            "line": 86,
+            "complexity": 4
+          },
+          {
+            "name": "removeFromParent",
+            "line": 101,
+            "complexity": 3
+          },
+          {
+            "name": "allocateId",
+            "line": 113,
+            "complexity": 3
+          },
+          {
+            "name": "clear",
+            "line": 125,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Document"
+      },
+      "after": {
+        "path": "src/model/Document.ts",
+        "category": "kernel",
+        "blob": "5c5ef98ab76a572f625d1bad61f9eaab0572a872",
+        "lines": 132,
+        "nonblank": 113,
+        "complexity": 32,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 13,
+            "complexity": 1
+          },
+          {
+            "name": "getWidth",
+            "line": 17,
+            "complexity": 1
+          },
+          {
+            "name": "getHeight",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "setSize",
+            "line": 25,
+            "complexity": 1
+          },
+          {
+            "name": "getFilePath",
+            "line": 30,
+            "complexity": 1
+          },
+          {
+            "name": "setFilePath",
+            "line": 34,
+            "complexity": 1
+          },
+          {
+            "name": "getRoot",
+            "line": 38,
+            "complexity": 1
+          },
+          {
+            "name": "countElements",
+            "line": 42,
+            "complexity": 1
+          },
+          {
+            "name": "hasId",
+            "line": 46,
+            "complexity": 1
+          },
+          {
+            "name": "getShape",
+            "line": 50,
+            "complexity": 1
+          },
+          {
+            "name": "register",
+            "line": 54,
+            "complexity": 2
+          },
+          {
+            "name": "unregister",
+            "line": 62,
+            "complexity": 3
+          },
+          {
+            "name": "unregisterOne",
+            "line": 72,
+            "complexity": 1
+          },
+          {
+            "name": "registerTree",
+            "line": 77,
+            "complexity": 3
+          },
+          {
+            "name": "addToContainer",
+            "line": 86,
+            "complexity": 4
+          },
+          {
+            "name": "removeFromParent",
+            "line": 101,
+            "complexity": 3
+          },
+          {
+            "name": "allocateId",
+            "line": 113,
+            "complexity": 3
+          },
+          {
+            "name": "clear",
+            "line": 125,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Document"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/model/DocumentCheckpoint.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · checkpointDocument",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/model/DocumentCheckpoint.ts",
+        "category": "kernel",
+        "blob": "98a76bcecbf2ce2091cf633f55d99ece740f70cf",
+        "lines": 48,
+        "nonblank": 47,
+        "complexity": 26,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "checkpointDocument",
+            "line": 9,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@12:17>",
+            "line": 12,
+            "complexity": 13
+          },
+          {
+            "name": "<anonymous@18:22>",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@18:62>",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@19:23>",
+            "line": 19,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@22:22>",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@22:62>",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@26:22>",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@35:20>",
+            "line": 35,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@47:10>",
+            "line": 47,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · checkpointDocument"
+      },
+      "delta": {
+        "lines": 48,
+        "nonblank": 47,
+        "complexity": 26
+      }
+    },
+    {
+      "path": "src/model/Ellipse.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Ellipse",
+      "status": "unchanged",
+      "before": {
+        "path": "src/model/Ellipse.ts",
+        "category": "kernel",
+        "blob": "54e3f199e7cda14fc9ed6dbad03aa9747e1682f4",
+        "lines": 116,
+        "nonblank": 106,
+        "complexity": 29,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 17,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 33,
+            "complexity": 8
+          },
+          {
+            "name": "setAttr",
+            "line": 54,
+            "complexity": 8
+          },
+          {
+            "name": "listAttrs",
+            "line": 82,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 95,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 108,
+            "complexity": 2
+          },
+          {
+            "name": "positionSummary",
+            "line": 113,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Ellipse"
+      },
+      "after": {
+        "path": "src/model/Ellipse.ts",
+        "category": "kernel",
+        "blob": "54e3f199e7cda14fc9ed6dbad03aa9747e1682f4",
+        "lines": 116,
+        "nonblank": 106,
+        "complexity": 29,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 17,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 33,
+            "complexity": 8
+          },
+          {
+            "name": "setAttr",
+            "line": 54,
+            "complexity": 8
+          },
+          {
+            "name": "listAttrs",
+            "line": 82,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 95,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 108,
+            "complexity": 2
+          },
+          {
+            "name": "positionSummary",
+            "line": 113,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Ellipse"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/model/Group.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Group",
+      "status": "modified",
+      "before": {
+        "path": "src/model/Group.ts",
+        "category": "kernel",
+        "blob": "f0a3d1cd3e1ffb2d1ff765b20d32505d684e2a54",
+        "lines": 119,
+        "nonblank": 101,
+        "complexity": 41,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 6,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 10,
+            "complexity": 1
+          },
+          {
+            "name": "isContainer",
+            "line": 14,
+            "complexity": 1
+          },
+          {
+            "name": "getChildren",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "addChild",
+            "line": 22,
+            "complexity": 5
+          },
+          {
+            "name": "removeChild",
+            "line": 35,
+            "complexity": 2
+          },
+          {
+            "name": "indexOf",
+            "line": 43,
+            "complexity": 1
+          },
+          {
+            "name": "moveChildToFront",
+            "line": 47,
+            "complexity": 2
+          },
+          {
+            "name": "moveChildToBack",
+            "line": 53,
+            "complexity": 2
+          },
+          {
+            "name": "moveBy",
+            "line": 59,
+            "complexity": 2
+          },
+          {
+            "name": "scaleBy",
+            "line": 65,
+            "complexity": 2
+          },
+          {
+            "name": "getAttr",
+            "line": 71,
+            "complexity": 4
+          },
+          {
+            "name": "setAttr",
+            "line": 78,
+            "complexity": 6
+          },
+          {
+            "name": "listAttrs",
+            "line": 92,
+            "complexity": 1
+          },
+          {
+            "name": "clone",
+            "line": 96,
+            "complexity": 2
+          },
+          {
+            "name": "toTreeLine",
+            "line": 104,
+            "complexity": 1
+          },
+          {
+            "name": "containsDescendant",
+            "line": 109,
+            "complexity": 6
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Group"
+      },
+      "after": {
+        "path": "src/model/Group.ts",
+        "category": "kernel",
+        "blob": "ee6273119b764ab426e7a4249cd5a6ac2c34e8de",
+        "lines": 142,
+        "nonblank": 120,
+        "complexity": 46,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 8,
+            "complexity": 2
+          },
+          {
+            "name": "typeName",
+            "line": 14,
+            "complexity": 1
+          },
+          {
+            "name": "isCompositeShape",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "getDataKind",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "setDataKind",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "setComposite",
+            "line": 30,
+            "complexity": 1
+          },
+          {
+            "name": "isContainer",
+            "line": 34,
+            "complexity": 1
+          },
+          {
+            "name": "getChildren",
+            "line": 38,
+            "complexity": 1
+          },
+          {
+            "name": "addChild",
+            "line": 42,
+            "complexity": 5
+          },
+          {
+            "name": "removeChild",
+            "line": 55,
+            "complexity": 2
+          },
+          {
+            "name": "indexOf",
+            "line": 63,
+            "complexity": 1
+          },
+          {
+            "name": "moveChildToFront",
+            "line": 67,
+            "complexity": 2
+          },
+          {
+            "name": "moveChildToBack",
+            "line": 73,
+            "complexity": 2
+          },
+          {
+            "name": "moveBy",
+            "line": 79,
+            "complexity": 2
+          },
+          {
+            "name": "scaleBy",
+            "line": 85,
+            "complexity": 2
+          },
+          {
+            "name": "getAttr",
+            "line": 91,
+            "complexity": 4
+          },
+          {
+            "name": "setAttr",
+            "line": 98,
+            "complexity": 6
+          },
+          {
+            "name": "listAttrs",
+            "line": 112,
+            "complexity": 1
+          },
+          {
+            "name": "clone",
+            "line": 116,
+            "complexity": 2
+          },
+          {
+            "name": "toTreeLine",
+            "line": 127,
+            "complexity": 1
+          },
+          {
+            "name": "containsDescendant",
+            "line": 132,
+            "complexity": 6
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Group"
+      },
+      "delta": {
+        "lines": 23,
+        "nonblank": 19,
+        "complexity": 5
+      }
+    },
+    {
+      "path": "src/model/Line.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Line",
+      "status": "unchanged",
+      "before": {
+        "path": "src/model/Line.ts",
+        "category": "kernel",
+        "blob": "55eacdc03d31e777d5918e1b268e86886b4bf528",
+        "lines": 109,
+        "nonblank": 99,
+        "complexity": 25,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 20,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 27,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 34,
+            "complexity": 7
+          },
+          {
+            "name": "setAttr",
+            "line": 53,
+            "complexity": 7
+          },
+          {
+            "name": "listAttrs",
+            "line": 78,
+            "complexity": 3
+          },
+          {
+            "name": "clone",
+            "line": 90,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 102,
+            "complexity": 1
+          },
+          {
+            "name": "positionSummary",
+            "line": 106,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Line"
+      },
+      "after": {
+        "path": "src/model/Line.ts",
+        "category": "kernel",
+        "blob": "55eacdc03d31e777d5918e1b268e86886b4bf528",
+        "lines": 109,
+        "nonblank": 99,
+        "complexity": 25,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 20,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 27,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 34,
+            "complexity": 7
+          },
+          {
+            "name": "setAttr",
+            "line": 53,
+            "complexity": 7
+          },
+          {
+            "name": "listAttrs",
+            "line": 78,
+            "complexity": 3
+          },
+          {
+            "name": "clone",
+            "line": 90,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 102,
+            "complexity": 1
+          },
+          {
+            "name": "positionSummary",
+            "line": 106,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Line"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/model/Rect.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Rect",
+      "status": "unchanged",
+      "before": {
+        "path": "src/model/Rect.ts",
+        "category": "kernel",
+        "blob": "eee3bb7723be5e6473d61832e7b8f1385f615f14",
+        "lines": 116,
+        "nonblank": 106,
+        "complexity": 29,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 17,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 33,
+            "complexity": 8
+          },
+          {
+            "name": "setAttr",
+            "line": 54,
+            "complexity": 8
+          },
+          {
+            "name": "listAttrs",
+            "line": 82,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 95,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 108,
+            "complexity": 2
+          },
+          {
+            "name": "positionSummary",
+            "line": 113,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Rect"
+      },
+      "after": {
+        "path": "src/model/Rect.ts",
+        "category": "kernel",
+        "blob": "eee3bb7723be5e6473d61832e7b8f1385f615f14",
+        "lines": 116,
+        "nonblank": 106,
+        "complexity": 29,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 17,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 33,
+            "complexity": 8
+          },
+          {
+            "name": "setAttr",
+            "line": 54,
+            "complexity": 8
+          },
+          {
+            "name": "listAttrs",
+            "line": 82,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 95,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 108,
+            "complexity": 2
+          },
+          {
+            "name": "positionSummary",
+            "line": 113,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Rect"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/model/Shape.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · Shape",
+      "status": "modified",
+      "before": {
+        "path": "src/model/Shape.ts",
+        "category": "kernel",
+        "blob": "14794d94cee640ccd1df7d6aa133b529ff743f71",
+        "lines": 48,
+        "nonblank": 33,
+        "complexity": 7,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 10,
+            "complexity": 1
+          },
+          {
+            "name": "id",
+            "line": 12,
+            "complexity": 1
+          },
+          {
+            "name": "getParent",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "setParent",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "isContainer",
+            "line": 41,
+            "complexity": 1
+          },
+          {
+            "name": "getChildren",
+            "line": 45,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Shape"
+      },
+      "after": {
+        "path": "src/model/Shape.ts",
+        "category": "kernel",
+        "blob": "c54839b25a63bbb8463b222c2a8895b954349dab",
+        "lines": 61,
+        "nonblank": 44,
+        "complexity": 9,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 10,
+            "complexity": 1
+          },
+          {
+            "name": "id",
+            "line": 12,
+            "complexity": 1
+          },
+          {
+            "name": "getParent",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "setParent",
+            "line": 21,
+            "complexity": 1
+          },
+          {
+            "name": "isContainer",
+            "line": 41,
+            "complexity": 1
+          },
+          {
+            "name": "getChildren",
+            "line": 45,
+            "complexity": 1
+          },
+          {
+            "name": "isCompositeShape",
+            "line": 53,
+            "complexity": 1
+          },
+          {
+            "name": "getDataKind",
+            "line": 58,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · Shape"
+      },
+      "delta": {
+        "lines": 13,
+        "nonblank": 11,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/model/TextShape.ts",
+      "category": "kernel",
+      "responsibility": "领域模型与文档状态 · TextShape",
+      "status": "unchanged",
+      "before": {
+        "path": "src/model/TextShape.ts",
+        "category": "kernel",
+        "blob": "7efd688ea149aea7a6d25a6a4fb9d9fb66222d9a",
+        "lines": 105,
+        "nonblank": 94,
+        "complexity": 27,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "getContent",
+            "line": 20,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 24,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 29,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 34,
+            "complexity": 7
+          },
+          {
+            "name": "setAttr",
+            "line": 53,
+            "complexity": 7
+          },
+          {
+            "name": "listAttrs",
+            "line": 78,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 86,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 98,
+            "complexity": 1
+          },
+          {
+            "name": "positionSummary",
+            "line": 102,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · TextShape"
+      },
+      "after": {
+        "path": "src/model/TextShape.ts",
+        "category": "kernel",
+        "blob": "7efd688ea149aea7a6d25a6a4fb9d9fb66222d9a",
+        "lines": 105,
+        "nonblank": 94,
+        "complexity": 27,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "typeName",
+            "line": 16,
+            "complexity": 1
+          },
+          {
+            "name": "getContent",
+            "line": 20,
+            "complexity": 1
+          },
+          {
+            "name": "moveBy",
+            "line": 24,
+            "complexity": 1
+          },
+          {
+            "name": "scaleBy",
+            "line": 29,
+            "complexity": 1
+          },
+          {
+            "name": "getAttr",
+            "line": 34,
+            "complexity": 7
+          },
+          {
+            "name": "setAttr",
+            "line": 53,
+            "complexity": 7
+          },
+          {
+            "name": "listAttrs",
+            "line": 78,
+            "complexity": 4
+          },
+          {
+            "name": "clone",
+            "line": 86,
+            "complexity": 1
+          },
+          {
+            "name": "toTreeLine",
+            "line": 98,
+            "complexity": 1
+          },
+          {
+            "name": "positionSummary",
+            "line": 102,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "领域模型与文档状态 · TextShape"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/plugin/ExtensionRegistry.ts",
+      "category": "kernel",
+      "responsibility": "扩展接口、注册与激活事务 · ExtensionRegistry",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugin/ExtensionRegistry.ts",
+        "category": "kernel",
+        "blob": "c813046e7aab0d1dee7190d3af786a331bcd3cd8",
+        "lines": 149,
+        "nonblank": 132,
+        "complexity": 31,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "beginStaging",
+            "line": 29,
+            "complexity": 2
+          },
+          {
+            "name": "commitStaging",
+            "line": 39,
+            "complexity": 1
+          },
+          {
+            "name": "rollbackStaging",
+            "line": 43,
+            "complexity": 8
+          },
+          {
+            "name": "<anonymous@48:45>",
+            "line": 48,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@53:45>",
+            "line": 53,
+            "complexity": 1
+          },
+          {
+            "name": "registerShape",
+            "line": 60,
+            "complexity": 2
+          },
+          {
+            "name": "registerCommand",
+            "line": 70,
+            "complexity": 2
+          },
+          {
+            "name": "registerTreeDecorator",
+            "line": 78,
+            "complexity": 2
+          },
+          {
+            "name": "registerAttributeHandler",
+            "line": 89,
+            "complexity": 2
+          },
+          {
+            "name": "getShape",
+            "line": 100,
+            "complexity": 1
+          },
+          {
+            "name": "getCommand",
+            "line": 104,
+            "complexity": 1
+          },
+          {
+            "name": "listCommands",
+            "line": 108,
+            "complexity": 1
+          },
+          {
+            "name": "listTreeDecorators",
+            "line": 112,
+            "complexity": 1
+          },
+          {
+            "name": "listAttributeHandlers",
+            "line": 116,
+            "complexity": 1
+          },
+          {
+            "name": "listShapeProviders",
+            "line": 121,
+            "complexity": 1
+          },
+          {
+            "name": "snapshot",
+            "line": 125,
+            "complexity": 1
+          },
+          {
+            "name": "stagingSnapshot",
+            "line": 138,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "扩展接口、注册与激活事务 · ExtensionRegistry"
+      },
+      "delta": {
+        "lines": 149,
+        "nonblank": 132,
+        "complexity": 31
+      }
+    },
+    {
+      "path": "src/plugin/PluginContextImpl.ts",
+      "category": "kernel",
+      "responsibility": "扩展接口、注册与激活事务 · PluginContextImpl",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugin/PluginContextImpl.ts",
+        "category": "kernel",
+        "blob": "5f205e01e17706e3f61e5fe867cd71fb7c566af8",
+        "lines": 33,
+        "nonblank": 27,
+        "complexity": 7,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 12,
+            "complexity": 1
+          },
+          {
+            "name": "registerShape",
+            "line": 14,
+            "complexity": 1
+          },
+          {
+            "name": "registerCommand",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "registerTreeDecorator",
+            "line": 22,
+            "complexity": 1
+          },
+          {
+            "name": "registerAttributeHandler",
+            "line": 26,
+            "complexity": 1
+          },
+          {
+            "name": "listRegistrations",
+            "line": 30,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "扩展接口、注册与激活事务 · PluginContextImpl"
+      },
+      "delta": {
+        "lines": 33,
+        "nonblank": 27,
+        "complexity": 7
+      }
+    },
+    {
+      "path": "src/plugin/activatePlugin.ts",
+      "category": "kernel",
+      "responsibility": "扩展接口、注册与激活事务 · sortedCopy, sameSet, activatePlugin",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugin/activatePlugin.ts",
+        "category": "kernel",
+        "blob": "3ec2ad724059ba753a7869ade391804380d424e9",
+        "lines": 56,
+        "nonblank": 53,
+        "complexity": 19,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "sortedCopy",
+            "line": 5,
+            "complexity": 2
+          },
+          {
+            "name": "sameSet",
+            "line": 9,
+            "complexity": 4
+          },
+          {
+            "name": "activatePlugin",
+            "line": 21,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@44:21>",
+            "line": 44,
+            "complexity": 5
+          }
+        ],
+        "responsibility": "扩展接口、注册与激活事务 · sortedCopy, sameSet, activatePlugin"
+      },
+      "delta": {
+        "lines": 56,
+        "nonblank": 53,
+        "complexity": 19
+      }
+    },
+    {
+      "path": "src/plugin/types.ts",
+      "category": "kernel",
+      "responsibility": "扩展接口、注册与激活事务 · ShapeProvider, AttributeMutation, AttributeHandler, TreeDecorator, CommandContribution, PluginContext, PluginRegistrationSnapshot, SvgPlugin, PluginContributes, PluginConfigEntry, PluginsFile",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugin/types.ts",
+        "category": "kernel",
+        "blob": "eeeeb53ad2a20b31f69a368fb0a603785a6cc049",
+        "lines": 130,
+        "nonblank": 119,
+        "complexity": 1,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "扩展接口、注册与激活事务 · ShapeProvider, AttributeMutation, AttributeHandler, TreeDecorator, CommandContribution, PluginContext, PluginRegistrationSnapshot, SvgPlugin, PluginContributes, PluginConfigEntry, PluginsFile"
+      },
+      "delta": {
+        "lines": 130,
+        "nonblank": 119,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin-shapes/index.ts",
+      "category": "plugin",
+      "responsibility": "六种内置图形提供者 · requireNums, BuiltinShapeProvider, provider",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/builtin-shapes/index.ts",
+        "category": "plugin",
+        "blob": "936e5f3aa9ee4bbdf53229b7fbd9d5e96b0cf62c",
+        "lines": 181,
+        "nonblank": 170,
+        "complexity": 50,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "requireNums",
+            "line": 11,
+            "complexity": 2
+          },
+          {
+            "name": "constructor",
+            "line": 18,
+            "complexity": 1
+          },
+          {
+            "name": "provider",
+            "line": 25,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@35:3>",
+            "line": 35,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@39:3>",
+            "line": 39,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@58:3>",
+            "line": 58,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@62:3>",
+            "line": 62,
+            "complexity": 6
+          },
+          {
+            "name": "<anonymous@80:3>",
+            "line": 80,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@91:3>",
+            "line": 91,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@110:3>",
+            "line": 110,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@121:3>",
+            "line": 121,
+            "complexity": 7
+          },
+          {
+            "name": "<anonymous@139:3>",
+            "line": 139,
+            "complexity": 2
+          },
+          {
+            "name": "<anonymous@144:3>",
+            "line": 144,
+            "complexity": 6
+          },
+          {
+            "name": "<anonymous@162:3>",
+            "line": 162,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@163:3>",
+            "line": 163,
+            "complexity": 3
+          },
+          {
+            "name": "activate",
+            "line": 174,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "六种内置图形提供者 · requireNums, BuiltinShapeProvider, provider"
+      },
+      "delta": {
+        "lines": 181,
+        "nonblank": 170,
+        "complexity": 50
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/index.ts",
+      "category": "plugin",
+      "responsibility": "dir 命令插件（包含现有 stub）",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/command-dir/index.ts",
+        "category": "plugin",
+        "blob": "7bc0034bb08922bb5b380f28a3ce3956846cfd34",
+        "lines": 11,
+        "nonblank": 9,
+        "complexity": 2,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "activate",
+            "line": 6,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "dir 命令插件（包含现有 stub）"
+      },
+      "delta": {
+        "lines": 11,
+        "nonblank": 9,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/plugins/command-stats/index.ts",
+      "category": "plugin",
+      "responsibility": "stats 命令插件（包含现有 stub）",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/command-stats/index.ts",
+        "category": "plugin",
+        "blob": "71279b307c989b472758068efa4b9a6dd935e560",
+        "lines": 11,
+        "nonblank": 9,
+        "complexity": 2,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "activate",
+            "line": 6,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "stats 命令插件（包含现有 stub）"
+      },
+      "delta": {
+        "lines": 11,
+        "nonblank": 9,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxAttributeHandler.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件（包含现有 stub） · BoxAttributeHandler",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/BoxAttributeHandler.ts",
+        "category": "plugin",
+        "blob": "149bc4b1ce8f9debec02e250f4435744c6ad206a",
+        "lines": 75,
+        "nonblank": 69,
+        "complexity": 24,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "handles",
+            "line": 11,
+            "complexity": 4
+          },
+          {
+            "name": "apply",
+            "line": 20,
+            "complexity": 18
+          },
+          {
+            "name": "<anonymous@50:21>",
+            "line": 50,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "box 图形插件（包含现有 stub） · BoxAttributeHandler"
+      },
+      "delta": {
+        "lines": 75,
+        "nonblank": 69,
+        "complexity": 24
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件（包含现有 stub） · BoxShapeProvider",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/BoxShapeProvider.ts",
+        "category": "plugin",
+        "blob": "e56ed460bd3a91e07edac102f44e1dcc41eace04",
+        "lines": 89,
+        "nonblank": 78,
+        "complexity": 22,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "create",
+            "line": 14,
+            "complexity": 9
+          },
+          {
+            "name": "fromSvg",
+            "line": 49,
+            "complexity": 9
+          },
+          {
+            "name": "formatCreated",
+            "line": 81,
+            "complexity": 1
+          },
+          {
+            "name": "formatMoved",
+            "line": 85,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "box 图形插件（包含现有 stub） · BoxShapeProvider"
+      },
+      "delta": {
+        "lines": 89,
+        "nonblank": 78,
+        "complexity": 22
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxTypeLabelDecorator.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件（包含现有 stub） · BoxTypeLabelDecorator",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/BoxTypeLabelDecorator.ts",
+        "category": "plugin",
+        "blob": "36debf6d9afe55ef4b2116c60d770dd7c3869428",
+        "lines": 10,
+        "nonblank": 8,
+        "complexity": 3,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "decorate",
+            "line": 7,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "box 图形插件（包含现有 stub） · BoxTypeLabelDecorator"
+      },
+      "delta": {
+        "lines": 10,
+        "nonblank": 8,
+        "complexity": 3
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/index.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件（包含现有 stub）",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/index.ts",
+        "category": "plugin",
+        "blob": "1679cb579052b621a0a2da4cc3f0d08e335bfa85",
+        "lines": 22,
+        "nonblank": 19,
+        "complexity": 2,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "activate",
+            "line": 15,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "box 图形插件（包含现有 stub）"
+      },
+      "delta": {
+        "lines": 22,
+        "nonblank": 19,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/plugins/tree-modified-star/index.ts",
+      "category": "plugin",
+      "responsibility": "未保存树标签插件（包含现有 stub） · signature, ModifiedStar",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/tree-modified-star/index.ts",
+        "category": "plugin",
+        "blob": "3c3e57ce1b8d70d874ac75bf0a99528c7d7a3a9b",
+        "lines": 52,
+        "nonblank": 44,
+        "complexity": 20,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "signature",
+            "line": 6,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@7:28>",
+            "line": 7,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@11:56>",
+            "line": 11,
+            "complexity": 3
+          },
+          {
+            "name": "onCheckpoint",
+            "line": 23,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@25:19>",
+            "line": 25,
+            "complexity": 3
+          },
+          {
+            "name": "decorate",
+            "line": 34,
+            "complexity": 2
+          },
+          {
+            "name": "changed",
+            "line": 38,
+            "complexity": 4
+          },
+          {
+            "name": "<anonymous@41:24>",
+            "line": 41,
+            "complexity": 1
+          },
+          {
+            "name": "activate",
+            "line": 47,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "未保存树标签插件（包含现有 stub） · signature, ModifiedStar"
+      },
+      "delta": {
+        "lines": 52,
+        "nonblank": 44,
+        "complexity": 20
+      }
+    },
+    {
+      "path": "src/view/HelpPrinter.ts",
+      "category": "kernel",
+      "responsibility": "命令输出格式化 · HelpPrinter",
+      "status": "modified",
+      "before": {
+        "path": "src/view/HelpPrinter.ts",
+        "category": "kernel",
+        "blob": "38f4f7f31db96197c7e4b9cb9047fb36ba722f8f",
+        "lines": 24,
+        "nonblank": 24,
+        "complexity": 2,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "print",
+            "line": 2,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令输出格式化 · HelpPrinter"
+      },
+      "after": {
+        "path": "src/view/HelpPrinter.ts",
+        "category": "kernel",
+        "blob": "c5d9bd2c376e91f6e1130d807915e332492d83e9",
+        "lines": 32,
+        "nonblank": 30,
+        "complexity": 4,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 4,
+            "complexity": 1
+          },
+          {
+            "name": "print",
+            "line": 6,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "命令输出格式化 · HelpPrinter"
+      },
+      "delta": {
+        "lines": 8,
+        "nonblank": 6,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/view/ShowPrinter.ts",
+      "category": "kernel",
+      "responsibility": "命令输出格式化 · ShowPrinter",
+      "status": "unchanged",
+      "before": {
+        "path": "src/view/ShowPrinter.ts",
+        "category": "kernel",
+        "blob": "38dfbe74085d266e59b3bfc5df0a2a09c488d6d8",
+        "lines": 39,
+        "nonblank": 38,
+        "complexity": 14,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "print",
+            "line": 5,
+            "complexity": 11
+          },
+          {
+            "name": "<anonymous@27:17>",
+            "line": 27,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@28:14>",
+            "line": 28,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令输出格式化 · ShowPrinter"
+      },
+      "after": {
+        "path": "src/view/ShowPrinter.ts",
+        "category": "kernel",
+        "blob": "38dfbe74085d266e59b3bfc5df0a2a09c488d6d8",
+        "lines": 39,
+        "nonblank": 38,
+        "complexity": 14,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "print",
+            "line": 5,
+            "complexity": 11
+          },
+          {
+            "name": "<anonymous@27:17>",
+            "line": 27,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@28:14>",
+            "line": 28,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令输出格式化 · ShowPrinter"
+      },
+      "delta": {
+        "lines": 0,
+        "nonblank": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/view/TreePrinter.ts",
+      "category": "kernel",
+      "responsibility": "命令输出格式化 · TreePrinter",
+      "status": "modified",
+      "before": {
+        "path": "src/view/TreePrinter.ts",
+        "category": "kernel",
+        "blob": "0b93b5cae39dd8f6d8767170ee86697141a6f465",
+        "lines": 36,
+        "nonblank": 34,
+        "complexity": 12,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "print",
+            "line": 5,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@15:22>",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "printNode",
+            "line": 22,
+            "complexity": 6
+          },
+          {
+            "name": "<anonymous@30:20>",
+            "line": 30,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "命令输出格式化 · TreePrinter"
+      },
+      "after": {
+        "path": "src/view/TreePrinter.ts",
+        "category": "kernel",
+        "blob": "5a35ffb082a506a4399e5e8e9e5c069dd9466e13",
+        "lines": 72,
+        "nonblank": 68,
+        "complexity": 17,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 6,
+            "complexity": 1
+          },
+          {
+            "name": "print",
+            "line": 8,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@19:22>",
+            "line": 19,
+            "complexity": 1
+          },
+          {
+            "name": "printNode",
+            "line": 26,
+            "complexity": 6
+          },
+          {
+            "name": "<anonymous@48:20>",
+            "line": 48,
+            "complexity": 1
+          },
+          {
+            "name": "applyDecorators",
+            "line": 57,
+            "complexity": 4
+          }
+        ],
+        "responsibility": "命令输出格式化 · TreePrinter"
+      },
+      "delta": {
+        "lines": 36,
+        "nonblank": 34,
+        "complexity": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "framework-only",
+  "commit": "56a7fc8a8af71eb12d13f25fb037ca638da9ce94",
+  "worktreeStatus": "?? doc/part2/evidence/stage-5-star-verification.txt\n",
+  "passed": true,
+  "realPluginAcceptance": "pending",
+  "releaseReady": false,
+  "steps": [
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "verification-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "contracts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "metrics",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

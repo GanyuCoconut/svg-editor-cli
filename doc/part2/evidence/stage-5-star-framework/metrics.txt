@@ -1,0 +1,17 @@
+✔ physical and nonblank lines handle empty files, trailing LF, CRLF and missing EOF newline (4.6958ms)
+✔ classification restricts runtime source and preserves three categories (0.3606ms)
+✔ AST ignores comments, strings, interface signatures and type-level operators (3.0505ms)
+✔ each supported decision node contributes once (3.0433ms)
+✔ nested functions and methods have independent base and decision counts (1.3678ms)
+✔ module branches and class-field initializers remain in module bucket (0.492ms)
+✔ syntax errors fail instead of publishing partial complexity (0.9167ms)
+✔ Git history, removed and added files, totals and rendering are reproducible (4142.9319ms)
+✔ invalid revision returns nonzero without creating an output directory (323.8379ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4736.157

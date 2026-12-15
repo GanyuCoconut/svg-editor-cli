@@ -1,0 +1,39 @@
+✔ shapes duplicate rejects new plugin and preserves committed objects (1.8451ms)
+✔ shapes contributes mismatch rolls back (0.2715ms)
+✔ commands duplicate rejects new plugin and preserves committed objects (0.2089ms)
+✔ commands contributes mismatch rolls back (0.1173ms)
+✔ decorators duplicate rejects new plugin and preserves committed objects (0.1253ms)
+✔ decorators contributes mismatch rolls back (0.1006ms)
+✔ attributes duplicate rejects new plugin and preserves committed objects (0.1535ms)
+✔ attributes contributes mismatch rolls back (0.1266ms)
+✔ throw rolls back all four categories and next plugin can register (0.3936ms)
+✔ snapshot arrays are independent and manifests compare unordered name sets (0.2112ms)
+✔ default six providers are class instances and optional points are empty (0.3318ms)
+✔ shape provider creates through factory and undo/redo without kernel names (1.3493ms)
+✔ fromSvg probes non-g providers and falls back to ordinary g when disabled (2.4812ms)
+✔ composite internal id collision leaves document, index and history intact (0.7088ms)
+✔ composite existing id collision leaves document, index and history intact (0.2271ms)
+✔ command dispatch, arguments and help come from contribution (0.3685ms)
+✔ command requiresDocument prevents build, built command flags control history (0.2903ms)
+✔ failed code plugin preserves defaults and later plugin still activates (0.2031ms)
+✔ decorators run in registration order on root and subtree, no empty suffix space (0.508ms)
+✔ attribute handler changes multiple children as one undo/redo unit (0.7797ms)
+✔ attribute conflict refuses all handlers and leaves redo available (0.3783ms)
+✔ no handler uses whitelist and rejects unknown attributes (0.1599ms)
+✔ partial handler failure restores values, structure, index, metadata and object identity (0.593ms)
+✔ handler failure preserves locked history (0.2823ms)
+✔ nested activation refuses before replacing the outer rollback buffer (0.1069ms)
+✔ contributes list is interpreted as a set (0.0804ms)
+✔ failed redo preserves redo entry and restores handler changes (0.8795ms)
+✔ throwing predicate restores model and leaves existing history usable (0.2556ms)
+✔ checkpoint restores cyclic symbol fields and Date values (0.4076ms)
+✔ kernel sources do not import concrete plugins or host assembly (3.0343ms)
+✔ unsupported native state is rejected before attribute mutation (0.2803ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.8203
