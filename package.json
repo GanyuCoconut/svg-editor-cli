@@ -8,9 +8,10 @@
     "build": "tsc",
     "cli": "ts-node src/cli/Repl.ts",
     "start": "node dist/cli/Repl.js",
-    "metrics": "powershell -File scripts/metrics.ps1",
+    "metrics": "node scripts/metrics.cjs",
     "test:regression": "node --test scripts/regression.test.cjs && node scripts/regression.cjs",
-    "test:contracts": "npm run build && node --test tests/framework-contracts.test.cjs"
+    "test:contracts": "npm run build && node --test tests/framework-contracts.test.cjs",
+    "test:metrics": "node --test tests/metrics.test.cjs"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
