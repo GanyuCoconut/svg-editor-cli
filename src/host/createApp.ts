@@ -37,12 +37,11 @@ class SessionCommands extends CommandRegistry {
   override dispatch(line: string): string {
     const result = super.dispatch(line);
     // Dispatch must succeed first. A history lock alone may also mean a resize.
-    if (["init", "read", "save"].includes(tokenize(line)[0])) {
-      const doc = this.editor.document;
-      if (doc) {
-        const decorators: CheckpointDecorator[] = this.editor.extensions.listTreeDecorators();
-        for (const decorator of decorators) decorator.onCheckpoint?.(doc);
-      }
+    const command = tokenize(line)[0];
+    const { document, extensions } = this.editor;
+    if (document && ["init", "read", "save"].includes(command) && !extensions.getCommand(command)) {
+      const decorators: CheckpointDecorator[] = extensions.listTreeDecorators();
+      for (const decorator of decorators) decorator.onCheckpoint?.(document);
     }
     return result;
   }

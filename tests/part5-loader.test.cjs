@@ -150,3 +150,23 @@ for (const [failure, manifest, action, expected] of [
     }
   });
 }
+
+test("code and config select the same modules, order, manifests and options before activation", async () => {
+  const { profiles } = require("../src/host/assembleCodePlugins");
+  for (const [profile, filename] of [
+    ["default", "plugins.config.json"], ["star", "plugins.star.json"], ["all", "plugins.all.json"],
+  ]) {
+    const code = await profiles[profile]();
+    const entries = require("../" + filename).plugins.filter(entry => entry.enabled !== false);
+    assert.equal(code.length, entries.length);
+    entries.forEach(({ module: id, options }, index) => {
+      const dir = path.resolve(__dirname, "..", id);
+      const { contributes } = require(path.join(dir, "package.json"));
+      assert.equal(code[index].plugin, require(dir).default);
+      assert.deepEqual(code[index].options, options);
+      for (const key of ["commands", "shapes", "attributes", "decorators"]) {
+        assert.deepEqual(code[index].contributes[key] ?? [], contributes[key] ?? []);
+      }
+    });
+  }
+});

@@ -137,3 +137,20 @@ test("decorators are per activation, labels concatenate in registration order", 
   assert.equal(first.run("tree n"), "└── g#n (box)");
   assert.equal(second.run("tree n"), "└── g#n * (box)");
 });
+
+test("a plugin command named save does not record a built-in save checkpoint", t => {
+  const shadow = {
+    plugin: { name: "shadow", activate(ctx) {
+      ctx.registerCommand({
+        name: "save", requiresDocument: true,
+        build: () => ({ execute: () => "no write", clearsHistory: false, isEdit: false }),
+      });
+    } },
+    contributes: { commands: ["save"] },
+  };
+  const { run } = session(t, [star, shadow]);
+  run("init");
+  run("create g pending");
+  assert.equal(run("save"), "no write");
+  assert.equal(run("tree pending"), "└── g#pending *");
+});
