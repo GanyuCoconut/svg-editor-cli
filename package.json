@@ -13,7 +13,8 @@
     "test:contracts": "npm run build && node --test tests/framework-contracts.test.cjs",
     "test:metrics": "node --test tests/metrics.test.cjs",
     "verify:framework": "node scripts/verify-framework.cjs",
-    "test:verification": "node --test tests/verification.test.cjs"
+    "test:verification": "node --test tests/verification.test.cjs",
+    "test:shape-box": "ts-node --project tsconfig.tests.json tests/shape-box.test.ts"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

@@ -1,13 +1,5 @@
-import { SvgPlugin } from "../../src/plugin/types";
-
 /**
- * STUB — Part 4 implements box ShapeProvider + AttributeHandler + (box) TreeDecorator.
+ * Config-package entry point. Keep one implementation in src/plugins so code
+ * assembly and package/config loading activate the same extension instances.
  */
-const plugin: SvgPlugin = {
-  name: "@svgframe/plugin-shape-box",
-  activate() {
-    throw new Error("plugin-shape-box not implemented yet (Part 4 handoff)");
-  },
-};
-
-export default plugin;
+export { default } from "../../src/plugins/shape-box";
