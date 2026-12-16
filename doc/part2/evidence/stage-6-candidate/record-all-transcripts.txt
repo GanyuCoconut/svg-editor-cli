@@ -1,0 +1,8 @@
+
+> svg-editor-cli@0.1.0 verify:part5:all
+> node scripts/verify-part5.cjs --all --record
+
+PASS cli-1  final = A = B  1260 bytes  65502214b0a4ea876fd1b25e7513517309bfbbf1c1135dc632cd23ef0786f023
+PASS cli-star  A = B  1250 bytes  6bb0ac8a36b22719b38836148aab9cb1f1743523e8b71f93cf3bd26bfb8dfdc9
+PASS cli-box  A = B  925 bytes  5333218cd33e16e0138c4771f54cb17c991fd6a66275228bf6ca5e85bebdc259
+PASS cli-plugins  A = B  556 bytes  befc05c9a75b0206417804ded716036684be8bda70d8ae77f21342f7883e3f60

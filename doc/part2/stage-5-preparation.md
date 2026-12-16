@@ -1,6 +1,8 @@
 # 第五阶段集成准备与验收矩阵
 
-## 当前进度
+本文保留 2026-12-15 集成准备时的历史状态。当前交付进度见 [第五阶段验收](stage-5-all-plugins-report.md) 和 [第六阶段报告](stage-6-report.md)。
+
+## 当时进度
 
 2026-12-15 已补推第四阶段，远端 `part2/framework-guard` 核验为 `d2527f4cae132bf961c7b078416bc8a6aa5c434c`。
 

@@ -9,9 +9,9 @@
 | 3 | 契约核验和扩展点清单 | 基线回归工具 | 已完成，见 [stage-3-report.md](stage-3-report.md) |
 | 4 | 双版本 Metrics 与首次报告 | 可解析的 Git 版本 | 已完成，见 [stage-4-report.md](stage-4-report.md) |
 | 5 | 真实插件集成复验 | 第 3—5 人对应插件逐个可用 | stats、dir、box、star 与全插件双装配已验收，见 [全插件报告](stage-5-all-plugins-report.md) |
-| 6 | 最终证据、统计和 p2 | CLI 成果齐备，第 6 人协调 | 待收尾 |
+| 6 | 最终证据、统计和 p2 | CLI 成果齐备，第 6 人协调 | CLI 收尾及候选验收完成，见 [最终报告](stage-6-report.md) |
 
-阶段 1—4 使用 `part2/framework-guard`，第五阶段分别使用 `part2/stage5-box` 和 `part2/stage5-star` 独立分支。每阶段提交并 push，再报告验收结果。
+阶段 1—4 使用 `part2/framework-guard`，第五阶段分别使用 `part2/stage5-box` 和 `part2/stage5-star` 独立分支，第六阶段使用 `part2/stage6-release`。每阶段提交并 push，再报告验收结果。
 
 ## 第二阶段回归范围
 

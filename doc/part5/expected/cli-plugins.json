@@ -1,0 +1,27 @@
+{
+  "stdout": [
+    "svg-editor 0.1 — type 'help' for commands",
+    "",
+    "svg> [DIR]  docs",
+    "[FILE]  other.svg",
+    "svg> canvas 800x600 created",
+    "svg> (total 0, containers 0)",
+    "svg> g#layer created",
+    "svg> rect#r created in g#layer",
+    "svg> circle#c created in g#layer",
+    "svg> rect: 1  circle: 1  (total 2, containers 1)",
+    "svg> [DIR]  docs",
+    "[FILE]  other.svg",
+    "svg> svg (800x600) *",
+    "└── g#layer *",
+    "    ├── rect#r        x=1 y=2 w=30 h=40 fill=red *",
+    "    └── circle#c  cx=10 cy=20 r=5 fill=blue *",
+    "svg> circle#c deleted",
+    "svg> rect: 1  (total 1, containers 1)",
+    "svg> [DIR]  docs",
+    "[FILE]  other.svg",
+    "svg> "
+  ],
+  "stderr": "",
+  "stdoutSha256": "befc05c9a75b0206417804ded716036684be8bda70d8ae77f21342f7883e3f60"
+}

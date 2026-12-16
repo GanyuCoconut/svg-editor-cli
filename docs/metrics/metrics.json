@@ -31,47 +31,47 @@
     }
   },
   "to": {
-    "requested": "4e959932e615af6b2ef5f70353cb2eb5619ca338",
-    "commit": "4e959932e615af6b2ef5f70353cb2eb5619ca338",
+    "requested": "b24d736",
+    "commit": "b24d7366684c774ef8823197a1e1ea40206b087a",
     "totals": {
       "kernel": {
         "files": 37,
-        "lines": 2721,
-        "nonblank": 2453,
-        "complexity": 631
+        "lines": 2740,
+        "nonblank": 2471,
+        "complexity": 635
       },
       "assembly": {
-        "files": 5,
-        "lines": 329,
-        "nonblank": 303,
-        "complexity": 69
+        "files": 6,
+        "lines": 346,
+        "nonblank": 314,
+        "complexity": 77
       },
       "plugin": {
-        "files": 5,
-        "lines": 225,
-        "nonblank": 206,
-        "complexity": 58
+        "files": 11,
+        "lines": 553,
+        "nonblank": 502,
+        "complexity": 156
       }
     }
   },
   "delta": {
     "kernel": {
       "files": 5,
-      "lines": 518,
-      "nonblank": 462,
-      "complexity": 112
+      "lines": 537,
+      "nonblank": 480,
+      "complexity": 116
     },
     "assembly": {
-      "files": 4,
-      "lines": 290,
-      "nonblank": 270,
-      "complexity": 61
+      "files": 5,
+      "lines": 307,
+      "nonblank": 281,
+      "complexity": 69
     },
     "plugin": {
-      "files": 5,
-      "lines": 225,
-      "nonblank": 206,
-      "complexity": 58
+      "files": 11,
+      "lines": 553,
+      "nonblank": 502,
+      "complexity": 156
     }
   },
   "files": [
@@ -177,10 +177,10 @@
       "after": {
         "path": "src/cli/Repl.ts",
         "category": "assembly",
-        "blob": "22945228a8aa63d7d08fef6b838792f06dc7eb5b",
-        "lines": 46,
-        "nonblank": 39,
-        "complexity": 11,
+        "blob": "ea82c3780e4d30aa670f8007009b701a1c07cb34",
+        "lines": 55,
+        "nonblank": 48,
+        "complexity": 14,
         "functions": [
           {
             "name": "<module>",
@@ -190,30 +190,30 @@
           {
             "name": "parseArgs",
             "line": 4,
-            "complexity": 3
+            "complexity": 6
           },
           {
             "name": "main",
-            "line": 12,
+            "line": 22,
             "complexity": 1
           },
           {
-            "name": "<anonymous@26:17>",
-            "line": 26,
+            "name": "<anonymous@35:17>",
+            "line": 35,
             "complexity": 5
           },
           {
-            "name": "<anonymous@41:18>",
-            "line": 41,
+            "name": "<anonymous@50:18>",
+            "line": 50,
             "complexity": 1
           }
         ],
         "responsibility": "命令行输入与解析 · parseArgs, main"
       },
       "delta": {
-        "lines": 7,
-        "nonblank": 6,
-        "complexity": 3
+        "lines": 16,
+        "nonblank": 15,
+        "complexity": 6
       }
     },
     {
@@ -960,7 +960,7 @@
       "path": "src/commands/MoveCommand.ts",
       "category": "kernel",
       "responsibility": "命令分发、执行与历史 · MoveCommand",
-      "status": "unchanged",
+      "status": "modified",
       "before": {
         "path": "src/commands/MoveCommand.ts",
         "category": "kernel",
@@ -1000,10 +1000,10 @@
       "after": {
         "path": "src/commands/MoveCommand.ts",
         "category": "kernel",
-        "blob": "1d08d117c8708016401e0ed5b35668d6fa99c0e3",
-        "lines": 56,
-        "nonblank": 50,
-        "complexity": 15,
+        "blob": "3cce80ada1bcab3f7b7434a1a6ea6fc17138e2da",
+        "lines": 73,
+        "nonblank": 66,
+        "complexity": 19,
         "functions": [
           {
             "name": "<module>",
@@ -1018,25 +1018,30 @@
           {
             "name": "execute",
             "line": 23,
-            "complexity": 3
-          },
-          {
-            "name": "undo",
-            "line": 37,
             "complexity": 4
           },
           {
+            "name": "undo",
+            "line": 39,
+            "complexity": 5
+          },
+          {
+            "name": "formatProviderMove",
+            "line": 52,
+            "complexity": 2
+          },
+          {
             "name": "positionOf",
-            "line": 48,
+            "line": 65,
             "complexity": 6
           }
         ],
         "responsibility": "命令分发、执行与历史 · MoveCommand"
       },
       "delta": {
-        "lines": 0,
-        "nonblank": 0,
-        "complexity": 0
+        "lines": 17,
+        "nonblank": 16,
+        "complexity": 4
       }
     },
     {
@@ -1558,16 +1563,16 @@
     {
       "path": "src/host/ConfigPluginLoader.ts",
       "category": "assembly",
-      "responsibility": "宿主装配及配置加载 · ConfigPluginLoader",
+      "responsibility": "宿主装配及配置加载 · validEntry, message, activateConfiguredPlugin, ConfigPluginLoader",
       "status": "added",
       "before": null,
       "after": {
         "path": "src/host/ConfigPluginLoader.ts",
         "category": "assembly",
-        "blob": "61484ec0889b459f4ac2c653a93db0b95e74cd2b",
-        "lines": 185,
-        "nonblank": 174,
-        "complexity": 46,
+        "blob": "504f16df76f1604baf00ab3b9d5d855b81e48247",
+        "lines": 151,
+        "nonblank": 141,
+        "complexity": 42,
         "functions": [
           {
             "name": "<module>",
@@ -1575,42 +1580,52 @@
             "complexity": 1
           },
           {
+            "name": "validEntry",
+            "line": 12,
+            "complexity": 8
+          },
+          {
+            "name": "message",
+            "line": 24,
+            "complexity": 2
+          },
+          {
+            "name": "activateConfiguredPlugin",
+            "line": 29,
+            "complexity": 5
+          },
+          {
             "name": "constructor",
-            "line": 16,
+            "line": 54,
             "complexity": 1
           },
           {
             "name": "loadFromFile",
-            "line": 22,
-            "complexity": 9
+            "line": 60,
+            "complexity": 6
           },
           {
             "name": "loadOne",
-            "line": 54,
-            "complexity": 14
+            "line": 78,
+            "complexity": 8
           },
           {
             "name": "resolveModule",
-            "line": 118,
+            "line": 119,
             "complexity": 3
           },
           {
-            "name": "extractDefault",
-            "line": 126,
-            "complexity": 12
-          },
-          {
             "name": "readContributes",
-            "line": 152,
-            "complexity": 6
+            "line": 126,
+            "complexity": 8
           }
         ],
-        "responsibility": "宿主装配及配置加载 · ConfigPluginLoader"
+        "responsibility": "宿主装配及配置加载 · validEntry, message, activateConfiguredPlugin, ConfigPluginLoader"
       },
       "delta": {
-        "lines": 185,
-        "nonblank": 174,
-        "complexity": 46
+        "lines": 151,
+        "nonblank": 141,
+        "complexity": 42
       }
     },
     {
@@ -1639,6 +1654,54 @@
         "lines": 17,
         "nonblank": 17,
         "complexity": 1
+      }
+    },
+    {
+      "path": "src/host/assembleCodePlugins.ts",
+      "category": "assembly",
+      "responsibility": "宿主装配及配置加载 · star, boxStar, all",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/host/assembleCodePlugins.ts",
+        "category": "assembly",
+        "blob": "fa5cdbbcd5a75cb3b109ea91d759a9840253a621",
+        "lines": 38,
+        "nonblank": 34,
+        "complexity": 5,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "star",
+            "line": 3,
+            "complexity": 1
+          },
+          {
+            "name": "boxStar",
+            "line": 8,
+            "complexity": 1
+          },
+          {
+            "name": "all",
+            "line": 15,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@34:12>",
+            "line": 34,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "宿主装配及配置加载 · star, boxStar, all"
+      },
+      "delta": {
+        "lines": 38,
+        "nonblank": 34,
+        "complexity": 5
       }
     },
     {
@@ -1677,16 +1740,16 @@
     {
       "path": "src/host/createApp.ts",
       "category": "assembly",
-      "responsibility": "宿主装配及配置加载 · AppOptions, App, createApp",
+      "responsibility": "宿主装配及配置加载 · CodePlugin, AppOptions, App, SessionCommands, createApp",
       "status": "added",
       "before": null,
       "after": {
         "path": "src/host/createApp.ts",
         "category": "assembly",
-        "blob": "b7e2c5074e7de3cdd130049bbbfcacabb642632c",
-        "lines": 65,
-        "nonblank": 58,
-        "complexity": 9,
+        "blob": "68d1d42011e137d2fd3bb0ff97d61033252eb47d",
+        "lines": 69,
+        "nonblank": 59,
+        "complexity": 13,
         "functions": [
           {
             "name": "<module>",
@@ -1694,22 +1757,27 @@
             "complexity": 1
           },
           {
-            "name": "createApp",
+            "name": "constructor",
             "line": 33,
-            "complexity": 7
+            "complexity": 1
           },
           {
-            "name": "<anonymous@37:31>",
+            "name": "dispatch",
             "line": 37,
-            "complexity": 1
+            "complexity": 5
+          },
+          {
+            "name": "createApp",
+            "line": 50,
+            "complexity": 6
           }
         ],
-        "responsibility": "宿主装配及配置加载 · AppOptions, App, createApp"
+        "responsibility": "宿主装配及配置加载 · CodePlugin, AppOptions, App, SessionCommands, createApp"
       },
       "delta": {
-        "lines": 65,
-        "nonblank": 58,
-        "complexity": 9
+        "lines": 69,
+        "nonblank": 59,
+        "complexity": 13
       }
     },
     {
@@ -3538,9 +3606,9 @@
       "after": {
         "path": "src/plugin/types.ts",
         "category": "kernel",
-        "blob": "ebea0b9f66f77451386a278172521e4492c07f30",
-        "lines": 128,
-        "nonblank": 117,
+        "blob": "eeeeb53ad2a20b31f69a368fb0a603785a6cc049",
+        "lines": 130,
+        "nonblank": 119,
         "complexity": 1,
         "functions": [
           {
@@ -3552,8 +3620,8 @@
         "responsibility": "扩展接口、注册与激活事务 · ShapeProvider, AttributeMutation, AttributeHandler, TreeDecorator, CommandContribution, PluginContext, PluginRegistrationSnapshot, SvgPlugin, PluginContributes, PluginConfigEntry, PluginsFile"
       },
       "delta": {
-        "lines": 128,
-        "nonblank": 117,
+        "lines": 130,
+        "nonblank": 119,
         "complexity": 1
       }
     },
@@ -3666,18 +3734,142 @@
       }
     },
     {
+      "path": "src/plugins/command-dir/DirCommand.ts",
+      "category": "plugin",
+      "responsibility": "dir 命令插件 · DirCommand",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/command-dir/DirCommand.ts",
+        "category": "plugin",
+        "blob": "0ea29fc0ff2b1a8c76c4684b852508f9afa1a23a",
+        "lines": 32,
+        "nonblank": 28,
+        "complexity": 14,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "constructor",
+            "line": 9,
+            "complexity": 1
+          },
+          {
+            "name": "execute",
+            "line": 11,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@15:17>",
+            "line": 15,
+            "complexity": 2
+          },
+          {
+            "name": "<anonymous@16:15>",
+            "line": 16,
+            "complexity": 4
+          },
+          {
+            "name": "<anonymous@21:23>",
+            "line": 21,
+            "complexity": 2
+          },
+          {
+            "name": "undo",
+            "line": 29,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "dir 命令插件 · DirCommand"
+      },
+      "delta": {
+        "lines": 32,
+        "nonblank": 28,
+        "complexity": 14
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/DirectoryListingPort.ts",
+      "category": "plugin",
+      "responsibility": "dir 命令插件 · DirectoryEntry, DirectoryListingPort",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/command-dir/DirectoryListingPort.ts",
+        "category": "plugin",
+        "blob": "45eafb5c9de541a72733ebaedcec6476ce7dfe8b",
+        "lines": 9,
+        "nonblank": 8,
+        "complexity": 1,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "dir 命令插件 · DirectoryEntry, DirectoryListingPort"
+      },
+      "delta": {
+        "lines": 9,
+        "nonblank": 8,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/NodeFsDirectoryAdapter.ts",
+      "category": "plugin",
+      "responsibility": "dir 命令插件 · NodeFsDirectoryAdapter",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/command-dir/NodeFsDirectoryAdapter.ts",
+        "category": "plugin",
+        "blob": "82c8159218db906e7b7a5bb6720992c03e89d5e2",
+        "lines": 12,
+        "nonblank": 11,
+        "complexity": 5,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "list",
+            "line": 5,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@7:59>",
+            "line": 7,
+            "complexity": 3
+          }
+        ],
+        "responsibility": "dir 命令插件 · NodeFsDirectoryAdapter"
+      },
+      "delta": {
+        "lines": 12,
+        "nonblank": 11,
+        "complexity": 5
+      }
+    },
+    {
       "path": "src/plugins/command-dir/index.ts",
       "category": "plugin",
-      "responsibility": "dir 命令插件（包含现有 stub）",
+      "responsibility": "dir 命令插件 · createDirPlugin",
       "status": "added",
       "before": null,
       "after": {
         "path": "src/plugins/command-dir/index.ts",
         "category": "plugin",
-        "blob": "7bc0034bb08922bb5b380f28a3ce3956846cfd34",
-        "lines": 11,
-        "nonblank": 9,
-        "complexity": 2,
+        "blob": "037ae335a7140384f9e23a6a8b95df6058869c5a",
+        "lines": 26,
+        "nonblank": 24,
+        "complexity": 5,
         "functions": [
           {
             "name": "<module>",
@@ -3685,32 +3877,42 @@
             "complexity": 1
           },
           {
-            "name": "activate",
-            "line": 6,
+            "name": "createDirPlugin",
+            "line": 7,
             "complexity": 1
+          },
+          {
+            "name": "activate",
+            "line": 10,
+            "complexity": 1
+          },
+          {
+            "name": "build",
+            "line": 17,
+            "complexity": 2
           }
         ],
-        "responsibility": "dir 命令插件（包含现有 stub）"
+        "responsibility": "dir 命令插件 · createDirPlugin"
       },
       "delta": {
-        "lines": 11,
-        "nonblank": 9,
-        "complexity": 2
+        "lines": 26,
+        "nonblank": 24,
+        "complexity": 5
       }
     },
     {
       "path": "src/plugins/command-stats/index.ts",
       "category": "plugin",
-      "responsibility": "stats 命令插件（包含现有 stub）",
+      "responsibility": "stats 命令插件",
       "status": "added",
       "before": null,
       "after": {
         "path": "src/plugins/command-stats/index.ts",
         "category": "plugin",
-        "blob": "71279b307c989b472758068efa4b9a6dd935e560",
-        "lines": 11,
-        "nonblank": 9,
-        "complexity": 2,
+        "blob": "8733d007a4963baf7ce7a71f140d854d2deba1ad",
+        "lines": 45,
+        "nonblank": 43,
+        "complexity": 10,
         "functions": [
           {
             "name": "<module>",
@@ -3721,28 +3923,177 @@
             "name": "activate",
             "line": 6,
             "complexity": 1
+          },
+          {
+            "name": "build",
+            "line": 13,
+            "complexity": 2
+          },
+          {
+            "name": "execute",
+            "line": 19,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@23:27>",
+            "line": 23,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@34:37>",
+            "line": 34,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@38:17>",
+            "line": 38,
+            "complexity": 1
           }
         ],
-        "responsibility": "stats 命令插件（包含现有 stub）"
+        "responsibility": "stats 命令插件"
       },
       "delta": {
-        "lines": 11,
-        "nonblank": 9,
-        "complexity": 2
+        "lines": 45,
+        "nonblank": 43,
+        "complexity": 10
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxAttributeHandler.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件 · BoxAttributeHandler",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/BoxAttributeHandler.ts",
+        "category": "plugin",
+        "blob": "149bc4b1ce8f9debec02e250f4435744c6ad206a",
+        "lines": 75,
+        "nonblank": 69,
+        "complexity": 24,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "handles",
+            "line": 11,
+            "complexity": 4
+          },
+          {
+            "name": "apply",
+            "line": 20,
+            "complexity": 18
+          },
+          {
+            "name": "<anonymous@50:21>",
+            "line": 50,
+            "complexity": 1
+          }
+        ],
+        "responsibility": "box 图形插件 · BoxAttributeHandler"
+      },
+      "delta": {
+        "lines": 75,
+        "nonblank": 69,
+        "complexity": 24
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件 · BoxShapeProvider",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/BoxShapeProvider.ts",
+        "category": "plugin",
+        "blob": "e56ed460bd3a91e07edac102f44e1dcc41eace04",
+        "lines": 89,
+        "nonblank": 78,
+        "complexity": 22,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "create",
+            "line": 14,
+            "complexity": 9
+          },
+          {
+            "name": "fromSvg",
+            "line": 49,
+            "complexity": 9
+          },
+          {
+            "name": "formatCreated",
+            "line": 81,
+            "complexity": 1
+          },
+          {
+            "name": "formatMoved",
+            "line": 85,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "box 图形插件 · BoxShapeProvider"
+      },
+      "delta": {
+        "lines": 89,
+        "nonblank": 78,
+        "complexity": 22
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxTypeLabelDecorator.ts",
+      "category": "plugin",
+      "responsibility": "box 图形插件 · BoxTypeLabelDecorator",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "src/plugins/shape-box/BoxTypeLabelDecorator.ts",
+        "category": "plugin",
+        "blob": "36debf6d9afe55ef4b2116c60d770dd7c3869428",
+        "lines": 10,
+        "nonblank": 8,
+        "complexity": 3,
+        "functions": [
+          {
+            "name": "<module>",
+            "line": 1,
+            "complexity": 1
+          },
+          {
+            "name": "decorate",
+            "line": 7,
+            "complexity": 2
+          }
+        ],
+        "responsibility": "box 图形插件 · BoxTypeLabelDecorator"
+      },
+      "delta": {
+        "lines": 10,
+        "nonblank": 8,
+        "complexity": 3
       }
     },
     {
       "path": "src/plugins/shape-box/index.ts",
       "category": "plugin",
-      "responsibility": "box 图形插件（包含现有 stub）",
+      "responsibility": "box 图形插件",
       "status": "added",
       "before": null,
       "after": {
         "path": "src/plugins/shape-box/index.ts",
         "category": "plugin",
-        "blob": "b9b604b88a05d7e0a972ab7eee6a9d1969eaf685",
-        "lines": 11,
-        "nonblank": 9,
+        "blob": "1679cb579052b621a0a2da4cc3f0d08e335bfa85",
+        "lines": 22,
+        "nonblank": 19,
         "complexity": 2,
         "functions": [
           {
@@ -3752,31 +4103,31 @@
           },
           {
             "name": "activate",
-            "line": 6,
+            "line": 15,
             "complexity": 1
           }
         ],
-        "responsibility": "box 图形插件（包含现有 stub）"
+        "responsibility": "box 图形插件"
       },
       "delta": {
-        "lines": 11,
-        "nonblank": 9,
+        "lines": 22,
+        "nonblank": 19,
         "complexity": 2
       }
     },
     {
       "path": "src/plugins/tree-modified-star/index.ts",
       "category": "plugin",
-      "responsibility": "未保存树标签插件（包含现有 stub）",
+      "responsibility": "未保存树标签插件 · signature, ModifiedStar",
       "status": "added",
       "before": null,
       "after": {
         "path": "src/plugins/tree-modified-star/index.ts",
         "category": "plugin",
-        "blob": "7c5efe2f9a1dbf9899d47222471feffc11ce9041",
-        "lines": 11,
-        "nonblank": 9,
-        "complexity": 2,
+        "blob": "3c3e57ce1b8d70d874ac75bf0a99528c7d7a3a9b",
+        "lines": 52,
+        "nonblank": 44,
+        "complexity": 20,
         "functions": [
           {
             "name": "<module>",
@@ -3784,17 +4135,57 @@
             "complexity": 1
           },
           {
-            "name": "activate",
+            "name": "signature",
             "line": 6,
+            "complexity": 3
+          },
+          {
+            "name": "<anonymous@7:28>",
+            "line": 7,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@11:56>",
+            "line": 11,
+            "complexity": 3
+          },
+          {
+            "name": "onCheckpoint",
+            "line": 23,
+            "complexity": 1
+          },
+          {
+            "name": "<anonymous@25:19>",
+            "line": 25,
+            "complexity": 3
+          },
+          {
+            "name": "decorate",
+            "line": 34,
+            "complexity": 2
+          },
+          {
+            "name": "changed",
+            "line": 38,
+            "complexity": 4
+          },
+          {
+            "name": "<anonymous@41:24>",
+            "line": 41,
+            "complexity": 1
+          },
+          {
+            "name": "activate",
+            "line": 47,
             "complexity": 1
           }
         ],
-        "responsibility": "未保存树标签插件（包含现有 stub）"
+        "responsibility": "未保存树标签插件 · signature, ModifiedStar"
       },
       "delta": {
-        "lines": 11,
-        "nonblank": 9,
-        "complexity": 2
+        "lines": 52,
+        "nonblank": 44,
+        "complexity": 20
       }
     },
     {

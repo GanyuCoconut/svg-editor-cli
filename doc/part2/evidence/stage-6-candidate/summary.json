@@ -1,0 +1,35 @@
+{
+  "scope": "cli-release-candidate",
+  "commit": "b24d7366684c774ef8823197a1e1ea40206b087a",
+  "passed": true,
+  "steps": [
+    {
+      "name": "clone",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "checkout",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "npm-ci",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "integration",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "record-all-transcripts",
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "worktreeStatusBeforeInstall": "",
+  "nodeVersion": "v24.15.0",
+  "sourceTree": "d49f811c2e0b2033caf54e8216a450b423070474"
+}
