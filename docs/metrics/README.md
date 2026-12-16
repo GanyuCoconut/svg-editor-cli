@@ -22,7 +22,7 @@ powershell -File scripts/metrics.ps1 -FromTag final -ToRef HEAD
 node scripts/metrics.cjs --from final --to <报告内目标提交号> --out E:/SVG-Lab2-Part2/metrics-check
 ```
 
-最终收尾，在 `p2` 对应提交确定后运行同样命令，将 `--to HEAD` 改为 `--to p2`。本阶段报告采用明确提交号，未提前创建标签。可先统计拟发布提交，再由 Part 2 和 Part 6 协调最终标签与证据提交，报告会明确记录实际统计的源码提交。
+最终收尾，在 `p2` 对应提交确定后运行同样命令，将 `--to HEAD` 改为 `--to p2`。仓内报告固定到第六阶段的源码候选提交，后续证据提交仅更新文档及生成结果。发布验收会比较候选提交与 p2 的完整 src 树，确认源码完全相同。标签确定后，在仓外重新生成 final 与 p2 的统计并核对分类汇总及所有源码 blob。这样能够核验准确的标签目标，并避免生成报告引用自身提交号。
 
 ## 范围与分类
 

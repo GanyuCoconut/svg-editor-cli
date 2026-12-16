@@ -20,7 +20,7 @@ function classify(file) {
 function responsibility(file, source) {
   const roles = { commands: '命令分发、执行与历史', factory: '按注册类型创建图形', model: '领域模型与文档状态', io: 'SVG 读写', view: '命令输出格式化', plugin: '扩展接口、注册与激活事务', host: '宿主装配及配置加载', cli: '命令行输入与解析', plugins: '图形或命令等扩展实现' };
   const declarations = source.statements.filter(s => s.name && (ts.isClassDeclaration(s) || ts.isInterfaceDeclaration(s) || ts.isFunctionDeclaration(s))).map(s => s.name.text);
-  const plugins = { 'builtin-shapes': '六种内置图形提供者', 'command-stats': 'stats 命令插件（包含现有 stub）', 'command-dir': 'dir 命令插件（包含现有 stub）', 'shape-box': 'box 图形插件（包含现有 stub）', 'tree-modified-star': '未保存树标签插件（包含现有 stub）' };
+  const plugins = { 'builtin-shapes': '六种内置图形提供者', 'command-stats': 'stats 命令插件', 'command-dir': 'dir 命令插件', 'shape-box': 'box 图形插件', 'tree-modified-star': '未保存树标签插件' };
   return `${(file.startsWith('src/plugins/') ? plugins[file.split('/')[2]] : undefined) ?? roles[file.split('/')[1]] ?? 'CLI 运行源码'}${declarations.length ? ' · ' + declarations.join(', ') : ''}`;
 }
 function isFunction(node) {
@@ -97,7 +97,7 @@ function render(data) {
     }
   }
   const md = ['# CLI Metrics · 自动生成','',`基线为 \`${data.from.requested}\`，提交 \`${data.from.commit}\`。`, `目标为 \`${data.to.requested}\`，提交 \`${data.to.commit}\`。`,'',
-    '这是指定提交间的阶段报告。最终提交时使用同一脚本比较 final 与 p2，当前没有创建或声称统计 p2。','',
+    '这是指定 Git 提交间的 CLI 统计，准确版本以本页提交号为准。交付复核使用同一脚本比较 final 与 p2。','',
     '| 分类 | 原文件数 | 新文件数 | 原行数 | 新行数 | 行数增量 | 原复杂度 | 新复杂度 | 复杂度增量 |','|---|---:|---:|---:|---:|---:|---:|---:|---:|'];
   for (const c of classes) {
     const a=data.from.totals[c],b=data.to.totals[c];

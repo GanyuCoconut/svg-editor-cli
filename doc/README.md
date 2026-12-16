@@ -135,7 +135,7 @@ npm run test:regression
 
 框架测试核验四个扩展点和注册事务，回归比较 final、默认及全禁用配置。测试原始 TAP 证据位于 `doc/part2/evidence/`。完整报告见 [第三阶段](part2/stage-3-report.md)。
 
-Part 3 的 stats、dir 和目录适配器已合并到 master，见 doc/adr/0002-command-stats-dir.md。Part 4 的 box 与 Part 5 的星号和双装配也已交付。Part 2 在独立分支运行全插件回归并维护本地验收证据。最终 p2 仍待全组收尾。
+Part 3 的 stats、dir 和目录适配器已合并到 master，见 doc/adr/0002-command-stats-dir.md。Part 4 的 box 与 Part 5 的星号和双装配也已交付。Part 2 在独立分支运行全插件回归并维护本地验收证据。CLI 第六阶段收尾记录见 [最终验收报告](part2/stage-6-report.md)，小组信息仍由 Part 6 汇总。
 
 ## Metrics
 
@@ -152,3 +152,7 @@ box 已接入第五阶段独立分支，PR #1 已合并 master。[box 集成验�
 PR #1 和 PR #2 分别提供 box 与未保存改动星号。宿主 createApp.ts 的 SessionCommands.dispatch 在内置 init、read、save 成功后调用装饰器可选的 onCheckpoint，记录内容快照。该约定没有加入冻结的 TreeDecorator 接口，普通装饰器无需实现。失败的命令保留原快照。
 
 独立集成分支提供 `--code box-star` 和 `--config plugins.box-star.json`。四个插件现已交付，`npm run verify:part2:integration` 已通过框架、各插件测试及全插件代码/配置装配回放。验收结果见 [第五阶段全插件报告](part2/stage-5-all-plugins-report.md)。
+
+## 最终交付复核
+
+[Phase 1 → Phase 2 迭代报告](part2/phase-2-iteration-report.md) 汇总架构变化、设计决策与已知限制。[第六阶段报告](part2/stage-6-report.md) 记录干净检出验证、固定源码版本及标签复核方法。
