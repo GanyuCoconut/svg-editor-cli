@@ -1,0 +1,173 @@
+
+> svg-editor-cli@0.1.0 verify:part2:integration
+> npm run verify:box-star && npm run test:part3 && npm run verify:part5:all
+
+
+> svg-editor-cli@0.1.0 verify:box-star
+> npm run verify:box && npm run test:part5 && npm run test:integration:box-star
+
+
+> svg-editor-cli@0.1.0 verify:box
+> npm run verify:framework && npm run test:shape-box && npm run test:integration:box
+
+
+> svg-editor-cli@0.1.0 verify:framework
+> node scripts/verify-framework.cjs
+
+Evidence directory: C:\Users\86180\AppData\Local\Temp\svg-framework-40784-1797390981898
+{
+  "scope": "framework-only",
+  "commit": "5cb08ce614348400964386c02e53d17147da6b06",
+  "worktreeStatus": "?? doc/part2/evidence/stage-5-all-plugins-verification.txt\n",
+  "passed": true,
+  "realPluginAcceptance": "pending",
+  "releaseReady": false,
+  "steps": [
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "verification-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "contracts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "metrics",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression-tests",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}
+
+> svg-editor-cli@0.1.0 test:shape-box
+> ts-node --project tsconfig.tests.json tests/shape-box.test.ts
+
+shape-box tests passed
+
+> svg-editor-cli@0.1.0 test:integration:box
+> npm run build && node --test tests/box-integration.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ assignment version B produces equivalent code/config output and SVG (14.1555ms)
+✔ last derived child ID collision leaves no partial registration and preserves redo (0.8331ms)
+✔ malformed read preserves current document and history (4.9002ms)
+✔ disabled box degrades saved composite into an ordinary group (1.0659ms)
+✔ real ts-node CLI config entry replays version B through both plugin paths (2494.2025ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2648.4371
+
+> svg-editor-cli@0.1.0 test:part5
+> npm run build && node -r ts-node/register --test tests/part5-loader.test.cjs tests/part5-star.test.cjs && node scripts/verify-part5.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ invalid JSON or entry rejects the entire config before loading any plugin (16.8871ms)
+✔ relative TS directory, installed package, options, order and disabled entries (44.4515ms)
+✔ missing module, no default, evaluation and dependency failures are distinct (19.3683ms)
+✔ manifest mismatch rolls back all categories, keeps prior plugins and continues (14.9737ms)
+✔ activation exception rolls back all categories, keeps prior plugins and continues (13.4918ms)
+✔ duplicate registration rolls back all categories, keeps prior plugins and continues (15.0003ms)
+✔ code and config select the same modules, order, manifests and options before activation (129.7929ms)
+✔ standalone decorator compares content and survives a change of label text (1.2519ms)
+✔ new nodes, save, edit, undo to checkpoint, redo and same-path save (6.4725ms)
+✔ a failed save or read keeps the previous checkpoint, read and init replace it (8.4353ms)
+✔ reordering, reparenting, removal, no-op edits and canvas size (3.2017ms)
+✔ decorators are per activation, labels concatenate in registration order (16.4488ms)
+✔ a plugin command named save does not record a built-in save checkpoint (2.0939ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1591.3509
+PASS cli-1  final = A = B  1260 bytes  65502214b0a4ea876fd1b25e7513517309bfbbf1c1135dc632cd23ef0786f023
+PASS cli-star  A = B  1250 bytes  6bb0ac8a36b22719b38836148aab9cb1f1743523e8b71f93cf3bd26bfb8dfdc9
+
+> svg-editor-cli@0.1.0 test:integration:box-star
+> npm run build && node --test tests/box-star-integration.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ box and star labels compose in order, save preserves type and clears stars (12.9528ms)
+✔ box fill and move propagate dirty state and undo restores checkpoint (3.4718ms)
+✔ failed box read/save preserves dirty snapshot and undo history (7.6636ms)
+✔ box/star sessions have independent saved checkpoints (3.7075ms)
+✔ real CLI code/config assembly gives identical box/star output and saved bytes (5011.0781ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5170.7901
+
+> svg-editor-cli@0.1.0 test:part3
+> npm run build && node -r ts-node/register --test tests/part3-commands.test.cjs
+
+
+> svg-editor-cli@0.1.0 build
+> tsc
+
+✔ dir substitute: mixed entries, hidden names, stable ordinal sorting, no mutation (1.4281ms)
+✔ dir substitute: empty directory and normalized read failure (0.4793ms)
+✔ dir with real adapter uses execution cwd, includes symlinks, does not recurse (6.1569ms)
+✔ stats requires a document, counts nested groups and box leaves in first-seen DFS order (2.3846ms)
+✔ dir success preserves document, dirty labels, cwd, undo and redo (0.9377ms)
+✔ dir failure preserves document, dirty labels, cwd, undo and redo (0.4532ms)
+✔ plugins independently enabled in code and config, with matching manifests and conditional help (42.6636ms)
+✔ real CLI code/config assembly produce byte-identical output for fixed cwd (2480.095ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3786.2287
+
+> svg-editor-cli@0.1.0 verify:part5:all
+> node scripts/verify-part5.cjs --all
+
+PASS cli-1  final = A = B  1260 bytes  65502214b0a4ea876fd1b25e7513517309bfbbf1c1135dc632cd23ef0786f023
+PASS cli-star  A = B  1250 bytes  6bb0ac8a36b22719b38836148aab9cb1f1743523e8b71f93cf3bd26bfb8dfdc9
+PASS cli-box  A = B  925 bytes  5333218cd33e16e0138c4771f54cb17c991fd6a66275228bf6ca5e85bebdc259
+PASS cli-plugins  A = B  556 bytes  befc05c9a75b0206417804ded716036684be8bda70d8ae77f21342f7883e3f60

@@ -75,11 +75,11 @@ A 在 [assembleCodePlugins.ts](../../src/host/assembleCodePlugins.ts) 选择插�
 | [cli-box.txt](../transcript/cli-box.txt) | Phase 1 §6.1 版本 B，检查 `(box) *`、填充色、撤销后的标题与 SVG 标识 | 四插件代码/配置装配回放通过 |
 | [cli-plugins.txt](../transcript/cli-plugins.txt) | 初始化前后列目录、空文档与编辑后计数、撤销后的计数 | 四插件代码/配置装配逐字节一致 |
 
-基于 `master` 的 `dff4b10`，三个同组插件的 `activate` 仍抛出未实现错误。[星号测试](../../tests/part5-star.test.cjs) 用只追加 `(box)` 的测试替身独立验证顺序。[加载器测试](../../tests/part5-loader.test.cjs) 另行核对两种方式选择的真实模块、顺序、清单和选项，并测试四类失败、重复注册、回滚及后续加载。
+早期验证基于 `master` 的 `dff4b10`，当时三个同组插件的 `activate` 仍抛出未实现错误。[星号测试](../../tests/part5-star.test.cjs) 用只追加 `(box)` 的测试替身独立验证顺序。[加载器测试](../../tests/part5-loader.test.cjs) 另行核对两种方式选择的真实模块、顺序、清单和选项，并测试四类失败、重复注册、回滚及后续加载。
 
 另在临时目录与 [Part 4 的 PR #1](https://github.com/GanyuCoconut/svg-editor-cli/pull/1)（`79c1734`）做了独立联测。两条路径仅装配 box 和星号，跳过仍为占位实现的 stats、dir。回放 `cli-box.txt` 得到相同的 925 字节 stdout，stderr 为空，保存的 SVG 字节一致。另测新建、保存、修改填充色、撤销，容器行依次显示 `(box) *`、`(box)`、`(box) *`、`(box)`。
 
-合入第 3、4 人的插件后执行 `npm run verify:part5:all`，严格回放全部四个会话。插件激活失败、出现意外的命令错误、缺少预期业务输出或字节差异均使检查失败。验收通过后可用 `npm run verify:part5:all -- --record` 将已通过会话的输出和摘要写入 `doc/part5/expected/`，再复核差异。
+第 3、4 人的插件已合入，`npm run verify:part5:all` 已成功回放全部四个会话。插件激活失败、出现意外的命令错误、缺少预期业务输出或字节差异均使检查失败。验收通过后可用 `npm run verify:part5:all -- --record` 将已通过会话的输出和摘要写入 `doc/part5/expected/`，再复核差异。
 
 ## Git 差异证据
 

@@ -9,11 +9,11 @@
 | 接口及职责 | 注册与内核调用位置 | 当前可核验实现 | 可选插件全关 | 契约违反及错误 |
 |---|---|---|---|---|
 | `ShapeProvider`，创建一种类型及可选 SVG 探测、创建消息 | `registerShape`，`src/factory/ShapeFactory.ts` 的 `create`，`src/io/SvgReader.ts` 的 `parseOrderedNode`，`src/commands/CreateCommand.ts` 的 `execute` | `src/plugins/builtin-shapes/index.ts` 的 `BuiltinShapeProvider` 类实例，六种内置类型。契约测试中的 `Provider`、`CompositeProvider` | 保留 circle、ellipse、g、line、rect、text；禁用复合插件时 `<g data-kind=...>` 读为普通 g | 未知类型报 `unknown shape type: ... (is the plugin loaded?)`；同类重名报 `duplicate registration: shapes/...`；创建前验证子树全部 ID，冲突报 `id already exists: ...` |
-| `CommandContribution`，命令名、help、参数与命令构建 | `registerCommand`，`src/commands/CommandRegistry.ts` 的 `dispatch`，`src/view/HelpPrinter.ts` 的 `print` | 契约测试 `Contribution`，业务 `stats`、`dir` 由 Part 3 完成 | 默认及全禁用时 help 保持作业一，stats、dir 不注册且执行时为 unknown command | 重名报 `duplicate registration: commands/...`；`requiresDocument` 在 build 前检查；build/execute 抛错传出，不写入历史 |
+| `CommandContribution`，命令名、help、参数与命令构建 | `registerCommand`，`src/commands/CommandRegistry.ts` 的 `dispatch`，`src/view/HelpPrinter.ts` 的 `print` | 契约测试 `Contribution`，真实实现见 `src/plugins/command-stats` 和 `src/plugins/command-dir` | 默认及全禁用时 help 保持作业一，stats、dir 不注册且执行时为 unknown command | 重名报 `duplicate registration: commands/...`；`requiresDocument` 在 build 前检查；build/execute 抛错传出，不写入历史 |
 | `TreeDecorator`，为根行或图形行添加后缀 | `registerTreeDecorator`，`src/view/TreePrinter.ts` 的 `applyDecorators`，由 `print`、`printNode` 调用 | 契约测试 `Decorator`；box 类型标签见 src/plugins/shape-box，未保存标签见 src/plugins/tree-modified-star 的 ModifiedStar | 根行和子树均无额外后缀 | 重名报 `duplicate registration: decorators/...`；decorate 抛错传出，REPL 显示 error；只读契约由插件遵守 |
-| `AttributeHandler`，目标及属性匹配、领域修改和整条撤销 | `registerAttributeHandler`，`src/commands/SetCommand.ts` 的 `execute`、`applySet`、`undo`，失败恢复调用 `src/model/DocumentCheckpoint.ts` 的 `checkpointDocument` | 契约测试 `Handler`、`Multi`、`Failing`；业务属性处理由 Part 4 完成 | 无匹配处理器时使用 Phase 1 白名单，未知属性报 `unknown attribute: ...` | 重名报 `duplicate registration: attributes/...`；多命中报 `attribute handler conflict for ...`；处理器抛错恢复文档并保留历史，无白名单重试 |
+| `AttributeHandler`，目标及属性匹配、领域修改和整条撤销 | `registerAttributeHandler`，`src/commands/SetCommand.ts` 的 `execute`、`applySet`、`undo`，失败恢复调用 `src/model/DocumentCheckpoint.ts` 的 `checkpointDocument` | 契约测试 `Handler`、`Multi`、`Failing`，真实属性处理见 `src/plugins/shape-box` | 无匹配处理器时使用 Phase 1 白名单，未知属性报 `unknown attribute: ...` | 重名报 `duplicate registration: attributes/...`；多命中报 `attribute handler conflict for ...`；处理器抛错恢复文档并保留历史，无白名单重试 |
 
-测试替身位于 `tests/framework-contracts.test.cjs`，仅在测试进程装配，未加入默认配置。业务插件完成情况仍需对应成员交付后核验。
+测试替身位于 `tests/framework-contracts.test.cjs`，仅在测试进程装配，未加入默认配置。Part 3—5 的真实插件已完成组合验收，结果见 [第五阶段全插件报告](part2/stage-5-all-plugins-report.md)。
 
 ### 具体调用约定
 
@@ -123,7 +123,7 @@ contributes 的四类名称缺省为空，比较集合，顺序及清单中同�
 
 ### ADR-004 · 内置图形和子树 ID
 
-六种内置提供者使用 BuiltinShapeProvider 类实例，构造参数保留原来的创建与解析函数。CreateCommand 在任何 registerTree 之前检查子树内部重复和已有文档 ID 冲突，失败时不写索引，不挂接子树，不清空 redo。测试替身模拟复合子树，真实 box 的模型及业务仍由 Part 4 交付。
+六种内置提供者使用 BuiltinShapeProvider 类实例，构造参数保留原来的创建与解析函数。CreateCommand 在任何 registerTree 之前检查子树内部重复和已有文档 ID 冲突，失败时不写索引，不挂接子树，不清空 redo。测试替身模拟复合子树，Part 4 交付的真实 box 已通过子部件 ID 冲突、读回及撤销联测。
 
 ## 核验及分工边界
 
@@ -151,4 +151,4 @@ box 已接入第五阶段独立分支，PR #1 已合并 master。[box 集成验�
 
 PR #1 和 PR #2 分别提供 box 与未保存改动星号。宿主 createApp.ts 的 SessionCommands.dispatch 在内置 init、read、save 成功后调用装饰器可选的 onCheckpoint，记录内容快照。该约定没有加入冻结的 TreeDecorator 接口，普通装饰器无需实现。失败的命令保留原快照。
 
-独立集成分支提供 `--code box-star` 和 `--config plugins.box-star.json`。四个插件交付后，`npm run verify:part2:integration` 会依次检查框架、各插件测试及全插件代码/配置装配回放。验收结果见 [第五阶段全插件报告](part2/stage-5-all-plugins-report.md)。
+独立集成分支提供 `--code box-star` 和 `--config plugins.box-star.json`。四个插件现已交付，`npm run verify:part2:integration` 已通过框架、各插件测试及全插件代码/配置装配回放。验收结果见 [第五阶段全插件报告](part2/stage-5-all-plugins-report.md)。
