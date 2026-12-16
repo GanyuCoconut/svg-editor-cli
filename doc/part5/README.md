@@ -72,8 +72,8 @@ A 在 [assembleCodePlugins.ts](../../src/host/assembleCodePlugins.ts) 选择插�
 |---|---|---|
 | [cli-1.txt](../transcript/cli-1.txt) | Phase 1 §6，关闭全部可选插件，比较 final、A、B | [1,260 字节输出](expected/cli-1.json)及 demo.svg 一致 |
 | [cli-star.txt](../transcript/cli-star.txt) | 保存、编辑、撤销、重做、子树、再次保存 | [1,250 字节输出](expected/cli-star.json)及 card.svg 一致 |
-| [cli-box.txt](../transcript/cli-box.txt) | Phase 1 §6.1 版本 B，检查 `(box) *`、填充色、撤销后的标题与 SVG 标识 | 与 Part 4 单独联测通过，四插件组合待验 |
-| [cli-plugins.txt](../transcript/cli-plugins.txt) | 初始化前后列目录、空文档与编辑后计数、撤销后的计数 | 待真实插件联测 |
+| [cli-box.txt](../transcript/cli-box.txt) | Phase 1 §6.1 版本 B，检查 `(box) *`、填充色、撤销后的标题与 SVG 标识 | 四插件代码/配置装配回放通过 |
+| [cli-plugins.txt](../transcript/cli-plugins.txt) | 初始化前后列目录、空文档与编辑后计数、撤销后的计数 | 四插件代码/配置装配逐字节一致 |
 
 基于 `master` 的 `dff4b10`，三个同组插件的 `activate` 仍抛出未实现错误。[星号测试](../../tests/part5-star.test.cjs) 用只追加 `(box)` 的测试替身独立验证顺序。[加载器测试](../../tests/part5-loader.test.cjs) 另行核对两种方式选择的真实模块、顺序、清单和选项，并测试四类失败、重复注册、回滚及后续加载。
 
@@ -105,3 +105,9 @@ for c in 760e657 a527477; do
 done
 git diff --exit-code 760e657 a527477 -- src/plugins/tree-modified-star
 ```
+
+## 全插件联测更新（2026-12-16）
+
+第三位同学的 PR #3 已合并至 master。`npm run test:part3` 的 8 项测试通过，覆盖 dir 测试替身与真实目录、stats 的 DFS 和 box 叶子计数、两条装配路径独立启用、help 与历史行为。`npm run verify:part5:all` 回放 cli-1、cli-star、cli-box、cli-plugins，代码装配与配置装配逐字节一致；作业一 final 基线继续一致。
+
+此前记录的 Part 4 单独联测与 stats/dir 未交付状态是历史阶段结果。当前完整验证入口为 `npm run verify:part2:integration`，汇总报告见 [Part 2 全插件验收](../part2/stage-5-all-plugins-report.md)。

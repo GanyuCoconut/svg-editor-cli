@@ -9,7 +9,7 @@
 | 接口及职责 | 注册与内核调用位置 | 当前可核验实现 | 可选插件全关 | 契约违反及错误 |
 |---|---|---|---|---|
 | `ShapeProvider`，创建一种类型及可选 SVG 探测、创建消息 | `registerShape`，`src/factory/ShapeFactory.ts` 的 `create`，`src/io/SvgReader.ts` 的 `parseOrderedNode`，`src/commands/CreateCommand.ts` 的 `execute` | `src/plugins/builtin-shapes/index.ts` 的 `BuiltinShapeProvider` 类实例，六种内置类型。契约测试中的 `Provider`、`CompositeProvider` | 保留 circle、ellipse、g、line、rect、text；禁用复合插件时 `<g data-kind=...>` 读为普通 g | 未知类型报 `unknown shape type: ... (is the plugin loaded?)`；同类重名报 `duplicate registration: shapes/...`；创建前验证子树全部 ID，冲突报 `id already exists: ...` |
-| `CommandContribution`，命令名、help、参数与命令构建 | `registerCommand`，`src/commands/CommandRegistry.ts` 的 `dispatch`，`src/view/HelpPrinter.ts` 的 `print` | 契约测试 `Contribution`，业务 `stats`、`dir` 由 Part 3 完成 | 既有命令及 help 保持作业一；stats、dir 报 unknown command | 重名报 `duplicate registration: commands/...`；`requiresDocument` 在 build 前检查；build/execute 抛错传出，不写入历史 |
+| `CommandContribution`，命令名、help、参数与命令构建 | `registerCommand`，`src/commands/CommandRegistry.ts` 的 `dispatch`，`src/view/HelpPrinter.ts` 的 `print` | 契约测试 `Contribution`，业务 `stats`、`dir` 由 Part 3 完成 | 默认及全禁用时 help 保持作业一，stats、dir 不注册且执行时为 unknown command | 重名报 `duplicate registration: commands/...`；`requiresDocument` 在 build 前检查；build/execute 抛错传出，不写入历史 |
 | `TreeDecorator`，为根行或图形行添加后缀 | `registerTreeDecorator`，`src/view/TreePrinter.ts` 的 `applyDecorators`，由 `print`、`printNode` 调用 | 契约测试 `Decorator`；box 类型标签见 src/plugins/shape-box，未保存标签见 src/plugins/tree-modified-star 的 ModifiedStar | 根行和子树均无额外后缀 | 重名报 `duplicate registration: decorators/...`；decorate 抛错传出，REPL 显示 error；只读契约由插件遵守 |
 | `AttributeHandler`，目标及属性匹配、领域修改和整条撤销 | `registerAttributeHandler`，`src/commands/SetCommand.ts` 的 `execute`、`applySet`、`undo`，失败恢复调用 `src/model/DocumentCheckpoint.ts` 的 `checkpointDocument` | 契约测试 `Handler`、`Multi`、`Failing`；业务属性处理由 Part 4 完成 | 无匹配处理器时使用 Phase 1 白名单，未知属性报 `unknown attribute: ...` | 重名报 `duplicate registration: attributes/...`；多命中报 `attribute handler conflict for ...`；处理器抛错恢复文档并保留历史，无白名单重试 |
 
@@ -135,7 +135,7 @@ npm run test:regression
 
 框架测试核验四个扩展点和注册事务，回归比较 final、默认及全禁用配置。测试原始 TAP 证据位于 `doc/part2/evidence/`。完整报告见 [第三阶段](part2/stage-3-report.md)。
 
-Part 3 维护 stats、dir、目录适配器及其测试。Part 4 维护 box 业务、属性处理、类型标签及 ADR 补充。Part 5 维护未保存标签、dirty 语义、配置加载测试及双装配。Part 2 后续生成 Metrics 并复核插件集成。当前文档不能代替各人的真实插件验收，也没有提前创建 p2 标签。
+Part 3 的 stats、dir 和目录适配器已合并到 master，见 doc/adr/0002-command-stats-dir.md。Part 4 的 box 与 Part 5 的星号和双装配也已交付。Part 2 在独立分支运行全插件回归并维护本地验收证据。最终 p2 仍待全组收尾。
 
 ## Metrics
 
@@ -151,4 +151,4 @@ box 已接入第五阶段独立分支，PR #1 已合并 master。[box 集成验�
 
 PR #1 和 PR #2 分别提供 box 与未保存改动星号。宿主 createApp.ts 的 SessionCommands.dispatch 在内置 init、read、save 成功后调用装饰器可选的 onCheckpoint，记录内容快照。该约定没有加入冻结的 TreeDecorator 接口，普通装饰器无需实现。失败的命令保留原快照。
 
-独立集成分支提供 `--code box-star` 和 `--config plugins.box-star.json`。先装配 box，再装配星号，树行后缀顺序为 `(box) *`。运行 `npm run verify:box-star` 验证框架、两个插件及真实 CLI 双装配。stats 与 dir 仍待 Part 3，`--code all` 和全插件配置的正式验收尚未完成。详见 [第五阶段组合报告](part2/stage-5-star-report.md)。
+独立集成分支提供 `--code box-star` 和 `--config plugins.box-star.json`。四个插件交付后，`npm run verify:part2:integration` 会依次检查框架、各插件测试及全插件代码/配置装配回放。验收结果见 [第五阶段全插件报告](part2/stage-5-all-plugins-report.md)。

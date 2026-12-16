@@ -20,7 +20,9 @@
     "test:integration:box": "npm run build && node --test tests/box-integration.test.cjs",
     "verify:box": "npm run verify:framework && npm run test:shape-box && npm run test:integration:box",
     "test:integration:box-star": "npm run build && node --test tests/box-star-integration.test.cjs",
-    "verify:box-star": "npm run verify:box && npm run test:part5 && npm run test:integration:box-star"
+    "verify:box-star": "npm run verify:box && npm run test:part5 && npm run test:integration:box-star",
+    "test:part3": "npm run build && node -r ts-node/register --test tests/part3-commands.test.cjs",
+    "verify:part2:integration": "npm run verify:box-star && npm run test:part3 && npm run verify:part5:all"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
