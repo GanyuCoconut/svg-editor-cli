@@ -163,3 +163,13 @@ npm run cli
 ```
 
 提示符为 `svg>`，`#` 开头为注释。
+
+## Phase 2：Part 3 命令插件
+
+`stats` 和 `dir` 已实现，分别位于 `src/plugins/command-stats` 与
+`src/plugins/command-dir`。运行 `npm run cli -- --config plugins.all.json`
+或 `npm run cli -- --code all` 可启用全部插件；默认启动不加载它们。
+
+目录访问接口、适配器模式角色、排序及符号链接策略、独立启用方法见
+[ADR 0002：stats / dir](adr/0002-command-stats-dir.md)。
+运行 `npm run test:part3` 执行这部分的构建及自动测试。

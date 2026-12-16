@@ -11,7 +11,8 @@
     "cli": "ts-node src/cli/Repl.ts",
     "start": "node dist/cli/Repl.js",
     "test:shape-box": "ts-node --project tsconfig.tests.json tests/shape-box.test.ts",
-    "metrics": "powershell -File scripts/metrics.ps1"
+    "metrics": "powershell -File scripts/metrics.ps1",
+    "test:part3": "npm run build && node -r ts-node/register --test tests/part3-commands.test.cjs"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
