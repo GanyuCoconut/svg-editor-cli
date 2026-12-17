@@ -1,0 +1,29 @@
+{
+  "name": "svg-vscode-extension",
+  "displayName": "SVG Explorer Badge & Outline",
+  "description": "Lab1 Phase 2 Part A: show [] beside .svg files in Explorer, and provide SVG outline in the Outline view.",
+  "version": "0.1.0",
+  "publisher": "GanyuCoconut",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p tsconfig.test.json && node out-test/test/svgOutlineParser.test.js",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -34,7 +34,7 @@ node scripts/metrics.cjs --from final --to <报告内目标提交号> --out E:/S
 
 输入为两个提交中 src 下受 Git 跟踪的 ts、tsx、js、jsx、mjs、cjs 普通文件。排除 .d.ts、测试目录与 test/spec 文件、node_modules、dist、build、coverage。不计测试、脚本、文档、JSON 清单及构建产物。当前装配示例和插件 stub 在 src 中，按真实内容计入，不代表对应业务已完成。两个版本使用同一分类规则。职责列依据路径及顶层类、接口、函数声明生成。
 
-VS Code 扩展位于另一个仓库 svg-vscode-extension，未纳入 CLI 重构增量。本工具没有取得或估计它的行数。
+VS Code 扩展另有独立仓库 svg-vscode-extension；本仓亦在 `vscode-extension/` 收录同源码以满足「同一远程仓交付」。指标脚本仍只统计 `src/` 下 CLI 运行代码，不把 `vscode-extension/` 混入 CLI 增量，也不估计其行数。
 
 ## 行数与复杂度
 

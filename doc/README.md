@@ -156,3 +156,44 @@ PR #1 和 PR #2 分别提供 box 与未保存改动星号。宿主 createApp.ts 
 ## 最终交付复核
 
 [Phase 1 → Phase 2 迭代报告](part2/phase-2-iteration-report.md) 汇总架构变化、设计决策与已知限制。[第六阶段报告](part2/stage-6-report.md) 记录干净检出验证、固定源码版本及标签复核方法。
+
+## 第一部分 A.3：VS Code 扩展说明与演示
+
+作业第 7 节要求本文件同时收录第一部分 A.3。完整源码已放入本仓库 [`vscode-extension/`](../vscode-extension/)（与独立仓库 [svg-vscode-extension](https://github.com/GanyuCoconut/svg-vscode-extension) 同步），以满足「同一远程仓库提交 VSCode 扩展及 CLI」的交付字面要求。独立仓库仍保留，便于单独安装与演示。
+
+### VS Code 与扩展的职责，以及注册 / 调用过程
+
+VS Code 作为宿主，负责资源管理器、大纲视图、文档生命周期和界面渲染。扩展只实现领域逻辑：判断哪些文件需要 `[]` 标记，以及如何从 SVG 文本提取嵌套结构。扩展在 `activate` 里调用 `registerFileDecorationProvider` 与 `registerDocumentSymbolProvider` 完成注册；之后由 VS Code 在渲染文件项或刷新大纲时回调扩展，扩展返回装饰信息或 `DocumentSymbol` 树。这是宿主定义接口、插件实现接口、宿主反向调用的控制反转。
+
+### 文件装饰与 Decorator / Adapter
+
+`FileDecorationProvider` 名称像装饰器模式，但这里并没有「同接口包装对象并转发调用」的结构，而是把「是否为 `.svg`、应显示什么徽章」适配成 VS Code 需要的查询结果，更接近适配器（Adapter）与回调策略。大纲侧同理：轻量解析器输出结构，再适配为 `DocumentSymbolProvider`。
+
+### 与 Phase 1 CLI 代码的复用评估
+
+| Phase 1 模块 | 结论 |
+|---|---|
+| SVG 读写与领域模型 | 不宜直接复用。CLI 目标是可编辑对象与撤销栈；大纲需要源码偏移，并容忍残缺 XML。 |
+| 树形遍历与 `标签#id` 约定 | 思路可复用，输出形态不同（终端字符串 vs DocumentSymbol）。 |
+| 指标统计 | VS Code 扩展单独列出，不混入下方 CLI `docs/metrics/`。 |
+
+扩展内保留独立轻量解析器 `vscode-extension/src/svgOutlineParser.ts`，避免把 CLI 领域模型拖进编辑器插件。
+
+### 安装、演示与证据
+
+1. 进入 `vscode-extension/`，执行 `npm install`，用 VS Code / Cursor 打开该目录后按 `F5` 启动扩展开发宿主。  
+2. 打开 `vscode-extension/examples/flowchart.svg`：资源管理器旁应见 `[]`；大纲应出现嵌套节点；点击可跳转。  
+3. 打开 `examples/incomplete.svg`：大纲可暂时为空，扩展不得崩溃。  
+4. 截图证据（已纳入本仓）：
+
+![Explorer 中 .svg 旁的 [] 标记](../docs/vscode/vscode-svg-badge.jpg)
+
+![大纲嵌套与源码定位](../docs/vscode/vscode-svg-outline.jpg)
+
+更细的 A.3 全文、测试说明与过程记录见 [`vscode-extension/doc/README.md`](../vscode-extension/doc/README.md)。
+
+## 第三部分：dsh 插件
+
+deepseek harness 插件仓库：https://github.com/GanyuCoconut/dsh-plugin-lab1  
+
+本插件（dsh-lab-gate）为智能体提供联合验收工具：`lab_repo_snapshot` 查看公开仓标签与 PR；`lab_acceptance_checklist` 按三仓结构检查 `p2`、关键路径与未合并 PR。安装与设想说明见该仓库 README。
