@@ -1,7 +1,7 @@
 # CLI Metrics · 自动生成
 
-基线为 `final`，提交 `b63160efa0c8f365cd63b378d09bcc874fd26974`。
-目标为 `HEAD`，提交 `bc2e321c6fc41c9b6a59f17cc36abb4c51a3d523`。
+基线为 `final`，提交 `3022ed3dafbfd416a84e47ddff42804790a8f248`。
+目标为 `57683c6`，提交 `57683c6504f35e59e9be4ae21b9b73940a9e4b81`。
 
 这是指定 Git 提交间的 CLI 统计，准确版本以本页提交号为准。交付复核使用同一脚本比较 final 与 p2。
 
