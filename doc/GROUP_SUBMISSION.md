@@ -4,18 +4,20 @@
 
 ## 组号
 
-（填写）
+（请组长在交作业前填入正式组号）
 
 ## 成员
 
-| 姓名 | 学号 | 本阶段主责 |
+按本阶段主责与 GitHub 贡献对应如下。学号若与教务不一致，交作业前请改成证件姓名与学号。
+
+| 姓名（GitHub） | 学号 | 本阶段主责 |
 |---|---|---|
-| （填写） | （填写） | 第一部分：VSCode SVG 扩展 |
-| （填写） | （填写） | 第二部分：CLI 框架与扩展点 |
-| （填写） | （填写） | 第二部分：命令插件 stats / dir |
-| （填写） | （填写） | 第二部分：图形插件 box 与属性处理 |
-| （填写） | （填写） | 第二部分：树标签与双装配 |
-| （填写） | （填写） | 第三部分：dsh 插件 + 汇总收尾 |
+| smalltdog | （待补） | 第一部分：VSCode SVG 扩展 |
+| Mengyzh-2003 | （待补） | 第二部分：CLI 框架与扩展点 / metrics |
+| leadwolf3 | （待补） | 第二部分：命令插件 stats / dir |
+| wuyazuholo | （待补） | 第二部分：图形插件 box 与属性处理 |
+| zxy0303 | （待补） | 第二部分：树标签与双装配 |
+| GanyuCoconut | （待补） | 第三部分：dsh 插件 + 汇总收尾 |
 
 ## 三部分仓库地址
 
@@ -25,4 +27,9 @@
 | 第二部分 | CLI 插件式重构（在作业一基础上打 tag `p2`） | https://github.com/GanyuCoconut/svg-editor-cli |
 | 第三部分 | deepseek harness（dsh）插件 | https://github.com/GanyuCoconut/dsh-plugin-lab1 |
 
-说明：第二部分沿用作业一已提交的仓库；完成后请在该仓库打上 tag `p2`。
+## 验收备忘（收尾时）
+
+1. CLI 仓库已打 tag `p2`（另有作业一 tag `final`）。  
+2. VSCode 仓 Part 1 PR 已合并进 `master`。  
+3. dsh 仓提供联合验收工具 `lab_repo_snapshot` / `lab_acceptance_checklist`。  
+4. 交老师前请把上表组号、真实姓名与学号补全。
